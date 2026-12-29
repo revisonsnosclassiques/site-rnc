@@ -56,8 +56,10 @@ function podcast(ctx,compact=false) {
   return `<section class="mock-podcast ${compact ? 'mock-podcast--compact' : ''}" id="podcast">
     ${compact ? '' : '<div class="conteneur mock-podcast-grid">'}
       <div class="mock-podcast-cover" aria-hidden="true">
-        <p>RÉVISONS NOS CLASSIQUES</p><div class="mock-podcast-symbol">♪</div>
-        <span>MUSIQUE<br>ET POUVOIR</span><p>LE PODCAST / 2027</p>
+        <p class="mock-podcast-brand">RÉVISONS NOS CLASSIQUES</p>
+        <div class="mock-podcast-visual"><span class="mock-podcast-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="mock-podcast-kicker">LE PODCAST</span></div>
+        <strong class="mock-podcast-cover-title">MUSIQUE<br>&amp; POUVOIR</strong>
+        <p class="mock-podcast-cover-bottom">UNE SÉRIE RNC <span>2027</span></p>
       </div>
       <div class="mock-podcast-copy"><span class="tag tag--jaune">${ctx.reglages.podcast.lien ? "À ÉCOUTER" : "DÈS JANVIER 2027"}</span>
         <h2 class="titre-section">La musique est une <span class="jaune">affaire politique.</span></h2>
