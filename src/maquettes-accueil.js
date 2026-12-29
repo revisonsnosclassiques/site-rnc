@@ -49,16 +49,16 @@ function une(a,breves,mode,articles) {
         <div class="mock-lead-meta">${tag(a)}${date(a)}</div>
         <${mode === "magazine" ? "h1" : "h3"} class="mock-lead-title"><a href="${urlArticle(a)}">${surligne(a.title)}</a></${mode === "magazine" ? "h1" : "h3"}>
         ${a.chapo ? `<p class="mock-lead-chapo">${esc(a.chapo)}</p>` : ''}
-        ${lien(urlArticle(a),"Lire l’article ↗","btn btn--contour")}
+        ${mode === "communaute" ? lien(urlArticle(a),"Lire l’article ↗","btn btn--contour") : ""}
       </article>
       ${listeBreves(breves,articles)}
     </div>
   </div></section>`;
 }
-function articlesBloc(articles) {
+function articlesBloc(articles, mode) {
   return `<section class="mock-section mock-recent"><div class="conteneur">
     <div class="filet-titre mock-section-heading"><h2 class="titre-section">À lire maintenant</h2><a href="/magazine/">Tout le magazine ↗</a></div>
-    <div class="mock-cards">${articles.slice(0,3).map(articleCard).join("")}</div>
+    <div class="mock-cards">${articles.slice(0,mode === "magazine" ? 6 : 3).map(articleCard).join("")}</div>
   </div></section>`;
 }
 function podcast(ctx,compact=false) {
@@ -115,8 +115,8 @@ function pageMaquette(ctx, { articles, breves },mode) {
   const lead=articles.find(a=>a.une)||articles[0];
   const recent=articles.filter(a=>a!==lead);
   const corps= mode === "magazine"
-    ? une(lead,breves,mode,articles)+articlesBloc(recent)+podcast(ctx)+newsletter()+soutien()+univers(ctx)
-    : manifeste(ctx)+une(lead,breves,mode,articles)+newsletter()+articlesBloc(recent)+soutien()+univers(ctx);
+    ? une(lead,breves,mode,articles)+articlesBloc(recent,mode)+podcast(ctx)+newsletter()+soutien()+univers(ctx)
+    : manifeste(ctx)+une(lead,breves,mode,articles)+newsletter()+articlesBloc(recent,mode)+soutien()+univers(ctx);
   return page(ctx,{
     titre: mode === "magazine" ? "Maquette A · Magazine" : "Maquette B · Communauté",courant:"une",
     chemin: "/maquettes/"+mode+"/", classe:"maquette-accueil maquette-"+mode,
