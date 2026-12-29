@@ -51,6 +51,13 @@ button, input, select, textarea { font: inherit; }
 .jaune { color: var(--jaune); }
 .surligne { background: var(--jaune); color: inherit; padding: 0 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .surligne--noir { background: var(--encre); color: var(--jaune); }
+/* Les titres restent typographiques : aucun fond coloré derrière les lettres.
+   Les repères jaunes du site (boutons, bandeaux, étiquettes) sont conservés. */
+:is(h1, h2, h3, h4, .carte-podcast__titre) .surligne {
+  background: none;
+  color: inherit;
+  padding: 0;
+}
 
 .tag { display: inline-block; padding: 5px 10px; background: var(--encre); color: var(--jaune); font-weight: 900; font-size: 13px; line-height: 1.2; text-decoration: none; }
 .tag:hover { color: var(--jaune); }
