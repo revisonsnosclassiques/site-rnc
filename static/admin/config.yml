@@ -288,7 +288,7 @@ collections:
             widget: object
             fields:
               - { label: "Adresse du formulaire Brevo (action)", name: action, widget: string, required: false, hint: "Dans Brevo : Formulaires > votre formulaire > Partager > code HTML, recopier l'adresse qui suit action=." }
-              - { label: "Titre du guide offert", name: cadeau, widget: string }
+
           - label: Chiffres
             name: stats
             widget: object

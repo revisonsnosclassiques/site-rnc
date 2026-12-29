@@ -34,3 +34,9 @@
 .mock-support-aside p{font:400 21px/1.4 var(--f-lecture)}
 .mock-support-aside .btn{width:100%;margin-top:4px}
 .mock-support-aside .mock-support-note{font:700 13px/1.4 var(--f-texte)}
+
+.mock-news-form .form-nl{margin:0;display:block}
+.mock-news-form .form-nl label{display:block}
+.mock-news-form .form-nl__ligne{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+@media(min-width:650px){.mock-news-form .form-nl__ligne{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch}}
+.mock-news-form .form-nl__note{margin-top:10px}

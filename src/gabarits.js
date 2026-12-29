@@ -119,7 +119,8 @@ function pied(ctx) {
 
 function formNewsletter(ctx, { id, variante = "clair", bouton = "Je m'inscris", note = true, colonne = false }) {
   const action = ctx.reglages.newsletter.action;
-  const nom = action ? ' name="EMAIL"' : "";
+  if (!action) return '<p class="form-nl__note">Les inscriptions sont temporairement indisponibles.</p>';
+  const nom = ' name="EMAIL"';
   return `<form class="form-nl form-nl--${variante}${colonne ? " form-nl--colonne" : ""}" method="${action ? "POST" : "GET"}" action="${action ? esc(action) : "/merci/"}" data-newsletter>
   <label for="${id}">Votre adresse email</label>
   <div class="form-nl__ligne">
@@ -154,13 +155,6 @@ function encartSombre(ctx, id, titre = "Ne ratez plus aucune info.", texte = "L'
   <p class="encart-sombre__titre">${titre}</p>
   <p class="encart-sombre__texte">${texte}</p>
   ${formNewsletter(ctx, { id, variante: "sombre", note: false, colonne: true })}
-</div>`;
-}
-
-function blocCadeau(ctx) {
-  return `<div class="cadeau">
-  <div class="cadeau__couv" aria-hidden="true"><img src="/images/logo-rnc.png" alt=""><span>10 scandales</span></div>
-  <div><p class="cadeau__label">En cadeau à l'inscription</p><p class="cadeau__titre">Le guide « ${esc(ctx.reglages.newsletter.cadeau)} »</p></div>
 </div>`;
 }
 
@@ -347,7 +341,6 @@ function pageAccueil(ctx, { articles, videos }) {
       ${t.newsletter.preuve ? `<p class="preuve">${texteRiche(ctx, t.newsletter.preuve)}</p>` : ""}
     </div>
     <div class="carte-form">
-      ${blocCadeau(ctx)}
       ${formNewsletter(ctx, { id: "email-bande", variante: "clair", bouton: esc(t.newsletter.bouton), colonne: true })}
     </div>
   </div>
@@ -468,7 +461,7 @@ function popup(ctx) {
     <button type="button" class="popup__fermer" aria-label="Fermer" data-fermer>${icone("fermer")}</button>
     <h2 id="popup-titre" class="popup__titre">Vous avez aimé cette histoire ?</h2>
     <p>Recevez les prochaines par email : les coulisses, les polémiques et les anecdotes que personne ne vous raconte.</p>
-    <p class="popup__cadeau"><strong>En cadeau :</strong> le guide « ${esc(ctx.reglages.newsletter.cadeau)} »</p>
+
     ${formNewsletter(ctx, { id: "email-popup", variante: "jaune", bouton: "Recevoir la newsletter", note: false, colonne: true })}
     <button type="button" class="popup__non" data-fermer>Non merci</button>
   </div>
@@ -495,7 +488,7 @@ function pageArticle(ctx, a, { articles }) {
 
   const encadre = `<div class="encadre-nl" id="encadre-newsletter">
   <p class="encadre-nl__titre">Vous aimez cette histoire ?</p>
-  <p>Recevez les prochaines par email, avec en cadeau le guide « ${esc(ctx.reglages.newsletter.cadeau)} ».</p>
+  <p>Recevez nos prochains articles et le meilleur de l’actualité du classique par email.</p>
   ${formNewsletter(ctx, { id: "email-article", variante: "jaune", note: false })}
 </div>`;
 
@@ -527,7 +520,7 @@ function pageArticle(ctx, a, { articles }) {
       <div class="article__partage-fin"><p>Partagez cette histoire</p>${partage(ctx, a)}</div>
     </div>
     <aside class="article__cote">
-      ${encartSombre(ctx, "email-cote", "L'actu du classique, sans le vernis.", "Dans votre boîte mail, avec un guide offert à l'inscription.")}
+      ${encartSombre(ctx, "email-cote", "L'actu du classique, sans le vernis.", "Recevez nos prochains articles directement dans votre boîte mail.")}
       ${
         autres.length
           ? `<div><div class="filet-titre"><h2 class="titre-petit">À lire ensuite</h2></div><ol class="plus-lus">${autres
@@ -590,7 +583,7 @@ ${bandeNewsletterCompacte(ctx)}`;
 function bandeNewsletterCompacte(ctx) {
   return `<section class="bande-nl dechire">
   <div class="conteneur bande-nl__grille">
-    <div><h2 class="titre-section">L'actu du classique, sans le vernis, dans votre boîte mail.</h2>${blocCadeau(ctx)}</div>
+    <div><h2 class="titre-section">L'actu du classique, sans le vernis, dans votre boîte mail.</h2></div>
     <div class="carte-form">${formNewsletter(ctx, { id: "email-compact", variante: "clair", bouton: "Recevoir la newsletter", colonne: true })}</div>
   </div>
 </section>`;
@@ -770,8 +763,8 @@ function pageMerci(ctx) {
     <p class="intro">Nous venons de vous envoyer un email. Votre inscription n'est validée qu'une fois le lien cliqué.</p>
     <ol class="etapes">
       <li><span>1</span>Ouvrez l'email de Révisons Nos Classiques.</li>
-      <li><span>2</span>Cliquez sur « Confirmer mon inscription ».</li>
-      <li><span>3</span>Recevez aussitôt votre guide « ${esc(r.newsletter.cadeau)} ».</li>
+      <li><span>2</span>Cliquez sur « Je confirme mon inscription ».</li>
+      <li><span>3</span>Vous recevrez ensuite les prochains numéros de la newsletter.</li>
     </ol>
     <p class="astuce">Rien reçu d'ici quelques minutes ? Regardez dans vos spams ou dans l'onglet Promotions, puis ajoutez notre adresse à vos contacts.</p>
   </div>
@@ -812,4 +805,4 @@ ${bandeNewsletterCompacte(ctx)}`;
   return page(ctx, { titre: "Page introuvable", chemin: "/404.html", contenu });
 }
 
-module.exports = { page, pageAccueil, pageArticle, pageRubrique, pagePartenariats, pageTexte, pageMerci, pagePartenariatMerci, page404, RUBRIQUES, MAGAZINE, ACCUEIL_DEFAUT, PARTENARIATS_DEFAUT, urlArticle };
+module.exports = { page, formNewsletter, pageAccueil, pageArticle, pageRubrique, pagePartenariats, pageTexte, pageMerci, pagePartenariatMerci, page404, RUBRIQUES, MAGAZINE, ACCUEIL_DEFAUT, PARTENARIATS_DEFAUT, urlArticle };

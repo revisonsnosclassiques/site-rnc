@@ -1,6 +1,6 @@
 // Deux intentions de page d'accueil, uniquement destinées à la prévisualisation.
 const { esc, brut, surligne, dateCourte } = require("./outils");
-const { page, urlArticle, RUBRIQUES } = require("./gabarits");
+const { page, formNewsletter, urlArticle, RUBRIQUES } = require("./gabarits");
 const lienSoutien = "https://fr.tipeee.com/revisonsnosclassiques";
 
 const lien = (href, libelle, classe = "btn btn--noir") => `<a class="${classe}" href="${esc(href)}">${libelle}</a>`;
@@ -67,11 +67,11 @@ function podcast(ctx,compact=false) {
     ${compact ? '' : '</div>'}
   </section>`;
 }
-function newsletter() {
+function newsletter(ctx) {
   return `<section class="mock-newsletter" id="newsletter"><div class="conteneur mock-newsletter-grid">
     <div><span class="mock-kicker">LA LETTRE RNC</span><h2 class="titre-section">La musique classique,<br><mark class="surligne surligne--noir">dans votre boîte mail.</mark></h2>
-      <p>Les infos qui comptent, nos articles et nos points de vue. En cadeau : le guide <em>Les 10 scandales qui ont secoué la musique classique.</em></p></div>
-    <div class="mock-news-form"><label for="mock-email">Votre adresse email</label><div><input id="mock-email" type="email" placeholder="prenom@exemple.fr" aria-describedby="mock-form-note"><button type="button" class="btn btn--noir" id="mock-signup">Je m’inscris</button></div><p id="mock-form-note">Gratuit. Désinscription en un clic. Formulaire de démonstration.</p></div>
+      <p>Les infos qui comptent, nos articles et nos points de vue, directement dans votre boîte mail.</p></div>
+    <div class="mock-news-form">${formNewsletter(ctx, { id: "email-maquette", variante: "clair", bouton: "Je m’inscris", note: true })}</div>
   </div></section>`;
 }
 function univers(ctx){
@@ -99,8 +99,8 @@ function pageMaquette(ctx, { articles },mode) {
   const lead=articles.find(a=>a.une)||articles[0];
   const recent=articles.filter(a=>a!==lead);
   const corps= mode === "magazine"
-    ? une(lead,mode)+articlesBloc(recent,mode)+podcast(ctx)+newsletter()+univers(ctx)
-    : manifeste(ctx)+une(lead,mode)+newsletter()+articlesBloc(recent,mode)+univers(ctx);
+    ? une(lead,mode)+articlesBloc(recent,mode)+podcast(ctx)+newsletter(ctx)+univers(ctx)
+    : manifeste(ctx)+une(lead,mode)+newsletter(ctx)+articlesBloc(recent,mode)+univers(ctx);
   return page(ctx,{
     titre: mode === "magazine" ? "Maquette A · Magazine" : "Maquette B · Communauté",courant:"une",
     chemin: "/maquettes/"+mode+"/", classe:"maquette-accueil maquette-"+mode,
@@ -108,6 +108,6 @@ function pageMaquette(ctx, { articles },mode) {
   }).replace("</head>",'<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="/css/maquettes-accueil.css"></head>')
     .replace(/<body class="[^"]+">/,(m)=>m+barre(mode))
     .replace(/href="\/#(newsletter|podcast|videos|livre)"/g,'href="#$1"')
-    .replace("</body>",`<script>document.getElementById("mock-signup")?.addEventListener("click",()=>{const p=document.getElementById("mock-form-note");p.textContent="Maquette : aucun email envoyé.";p.setAttribute("role","status");});</script></body>`);
+;
 }
 module.exports={pageMaquette};
