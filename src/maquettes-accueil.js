@@ -61,7 +61,7 @@ function podcast(ctx,compact=false) {
       </div>
       <div class="mock-podcast-copy"><span class="tag tag--jaune">${ctx.reglages.podcast.lien ? "À ÉCOUTER" : "DÈS JANVIER 2027"}</span>
         <h2 class="titre-section">La musique est une <span class="jaune">affaire politique.</span></h2>
-        <p>Des histoires qui traversent les siècles et interrogent le pouvoir. Premier épisode : Lully et Louis XIV.</p>
+        <p>Des histoires qui traversent les siècles et interrogent le pouvoir.<br>Premier épisode : Lully et Louis XIV.</p>
         ${lien(ctx.reglages.podcast.lien || "#newsletter",ctx.reglages.podcast.lien ? "Écouter le podcast" : "Être prévenu du lancement","btn btn--jaune")}
       </div>
     ${compact ? '' : '</div>'}
