@@ -400,7 +400,7 @@ function pageAccueil(ctx, { articles, videos }) {
       <p class="opus__texte">${texteRiche(ctx, t.opus.texte)}</p>
       ${r.opus.lien ? `<a class="btn btn--noir" href="${esc(r.opus.lien)}" target="_blank" rel="noopener">Jouer à Opus</a>` : ""}
     </div>
-    <div class="opus__visuel" aria-hidden="true"><span>Opus</span></div>
+    <div class="opus__visuel"><img src="/images/logo-opus.svg" alt="Opus, le jeu" width="480" height="270" loading="lazy"></div>
   </div>
 </section>`;
 

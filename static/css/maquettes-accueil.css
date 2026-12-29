@@ -40,3 +40,6 @@
 .mock-news-form .form-nl__ligne{display:flex;flex-direction:column;gap:8px;margin:10px 0}
 @media(min-width:650px){.mock-news-form .form-nl__ligne{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch}}
 .mock-news-form .form-nl__note{margin-top:10px}
+
+.mock-opus-logo { display:block; width:100%; height:auto; margin:0 0 16px; }
+.mock-univers-grid h3 { line-height:1.16; }

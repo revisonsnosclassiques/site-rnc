@@ -81,7 +81,7 @@ function univers(ctx){
     <div class="mock-univers-grid">
       <article class="mock-univers-livre" id="livre"><img src="/images/couverture-livre.webp" alt="49 petites histoires de la musique classique" loading="lazy"><div><span class="tag">LE LIVRE</span><h3>49 petites histoires de la musique classique</h3><p>De Boeck Supérieur · 192 pages.</p>${lien(r.livre.lien, "Découvrir le livre ↗","btn btn--contour")}</div></article>
       <article class="mock-univers-card"><span class="tag">VIDÉOS</span><h3>Le classique en vidéo</h3><p>Retrouvez les reels et prises de parole de RNC.</p>${lien(r.reseaux.instagram,"Voir les vidéos ↗","btn btn--contour")}</article>
-      <article class="mock-univers-card mock-univers-opus"><span class="tag tag--jaune">OPUS</span><h3>À vous de jouer.</h3><p>Choisissez votre voie et faites carrière dans la musique classique.</p>${r.opus.lien ? lien(r.opus.lien,"Jouer à Opus ↗","btn btn--jaune") : ""}</article>
+      <article class="mock-univers-card mock-univers-opus"><img class="mock-opus-logo" src="/images/logo-opus.svg" alt="Opus, le jeu" width="480" height="270" loading="lazy"><span class="tag tag--jaune">OPUS</span><h3>À vous de jouer.</h3><p>Choisissez votre voie et faites carrière dans la musique classique.</p>${r.opus.lien ? lien(r.opus.lien,"Jouer à Opus ↗","btn btn--jaune") : ""}</article>
     </div>
   </div></section>
   <section class="bande-partenaires mock-partners"><div class="conteneur bande-partenaires__grille"><h2 class="titre-section">Artiste, label, festival ?</h2><div><p>Parlons de vos projets. Découvrez les collaborations avec Révisons Nos Classiques.</p>${lien("/partenariats/","Découvrir les partenariats","btn btn--noir-blanc")}</div></div></section>`;
