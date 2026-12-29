@@ -26,7 +26,7 @@ function encartSoutien() {
   return `<aside class="mock-support-aside" id="soutenir" aria-labelledby="titre-soutien">
     <span class="mock-kicker"><span class="mock-dot"></span> MÉDIA INDÉPENDANT</span>
     <h2 id="titre-soutien" class="titre-section">Soutenez le média que vous voulez voir grandir.</h2>
-    <p>En soutenant Révisons Nos Classiques, vous financez des enquêtes, des dossiers, des vidéos et un podcast. Vous faites vivre un média engagé sur la musique classique.</p>
+    <p>En soutenant Révisons Nos Classiques, vous financez des enquêtes, des dossiers, des vidéos et un podcast. Dès 1 € par mois, vous faites vivre un média engagé sur la musique classique.</p>
     <a class="btn btn--noir" href="${lienSoutien}" target="_blank" rel="noopener">Soutenir RNC sur Tipeee ↗</a>
     <p class="mock-support-note">Chaque contribution compte.</p>
   </aside>`;
