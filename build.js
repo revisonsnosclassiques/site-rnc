@@ -40,6 +40,12 @@ function publier(chemin, html) {
 
 publier("/", g.pageAccueil(ctx, { articles, breves, videos }));
 
+// Les prototypes sont hors sitemap et ne doivent jamais être fusionnés en production.
+const { pageMaquette } = require("./src/maquettes-accueil");
+for (const mode of ["magazine", "communaute"]) {
+  ecrire(path.join(SORTIE, "maquettes", mode, "index.html"), pageMaquette(ctx, { articles, breves }, mode));
+}
+
 for (const a of articles) {
   publier(g.urlArticle(a), g.pageArticle(ctx, a, { articles }));
 }

@@ -858,4 +858,4 @@ ${bandeNewsletterCompacte(ctx)}`;
   return page(ctx, { titre: "Page introuvable", chemin: "/404.html", contenu });
 }
 
-module.exports = { pageAccueil, pageArticle, pageRubrique, pageBreves, pagePartenariats, pageTexte, pageMerci, pagePartenariatMerci, page404, RUBRIQUES, MAGAZINE, ACCUEIL_DEFAUT, PARTENARIATS_DEFAUT, urlArticle };
+module.exports = { page, pageAccueil, pageArticle, pageRubrique, pageBreves, pagePartenariats, pageTexte, pageMerci, pagePartenariatMerci, page404, RUBRIQUES, MAGAZINE, ACCUEIL_DEFAUT, PARTENARIATS_DEFAUT, urlArticle };
