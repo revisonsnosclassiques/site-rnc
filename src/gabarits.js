@@ -17,6 +17,25 @@ const MAGAZINE = ["actu", "anecdotes", "portraits", "critiques", "billets"];
 const urlArticle = (a) => `/articles/${a.slug}/`;
 const rubrique = (a) => RUBRIQUES[a.type] || RUBRIQUES.Anecdote;
 
+// Les images éditoriales peuvent être hébergées sur le site ou sur un domaine tiers.
+function imageAbsolue(ctx, image) {
+  const repli = new URL("/images/og-defaut.jpg", ctx.url).href;
+  if (!image) return repli;
+  try {
+    const url = new URL(image, ctx.url + "/");
+    return /^https?:$/.test(url.protocol) ? url.href : repli;
+  } catch {
+    return repli;
+  }
+}
+function urlAbsolue(ctx, chemin) {
+  return new URL(chemin, ctx.url + "/").href;
+}
+function jsonLD(donnees) {
+  // Neutralise la fermeture d'une balise script dans un texte éditorial.
+  return JSON.stringify(donnees).replace(/</g, "\\u003c");
+}
+
 // ---------- Morceaux communs ----------
 
 function icone(nom) {
@@ -115,9 +134,9 @@ function formNewsletter(ctx, { id, variante = "clair", bouton = "Je m'inscris", 
 </form>`;
 }
 
-function visuel(a, classe = "") {
+function visuel(a, classe = "", prioritaire = false) {
   if (a.image) {
-    return `<img class="${classe}" src="${esc(a.image)}" alt="" loading="lazy">`;
+    return `<img class="${classe}" src="${esc(a.image)}" alt="" ${prioritaire ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
   }
   return `<div class="${classe} visuel-vide" aria-hidden="true"><img src="/images/logo-rnc.png" alt=""></div>`;
 }
@@ -182,12 +201,12 @@ function blocLivre(ctx, t) {
 
 // ---------- Mise en page générale ----------
 
-function page(ctx, { titre, description, image, chemin, contenu, courant, classe = "", type = "website", jsonld = "", identite = false }) {
+function page(ctx, { titre, description, image, imageAlt, chemin, contenu, courant, classe = "", type = "website", jsonld = "", identite = false }) {
   const r = ctx.reglages;
   const titreComplet = titre ? `${brut(titre)} | ${r.site.nom}` : `${r.site.nom} : ${r.site.slogan}`;
   const desc = description || r.site.description;
-  const urlPage = ctx.url + chemin;
-  const img = ctx.url + (image || "/images/og-defaut.jpg");
+  const urlPage = urlAbsolue(ctx, chemin);
+  const img = imageAbsolue(ctx, image);
   return `<!doctype html>
 <html lang="fr">
 <head>
@@ -195,15 +214,18 @@ function page(ctx, { titre, description, image, chemin, contenu, courant, classe
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titreComplet)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${urlPage}">
+<link rel="canonical" href="${esc(urlPage)}">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="${esc(r.site.nom)}">
 <meta property="og:title" content="${esc(titre ? brut(titre) : titreComplet)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${urlPage}">
-<meta property="og:image" content="${img}">
+<meta property="og:url" content="${esc(urlPage)}">
+<meta property="og:image" content="${esc(img)}">
+${imageAlt ? `<meta property="og:image:alt" content="${esc(imageAlt)}">` : ""}
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${esc(img)}">
+${imageAlt ? `<meta name="twitter:image:alt" content="${esc(imageAlt)}">` : ""}
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -317,7 +339,7 @@ function pageAccueil(ctx, { articles, breves, videos }) {
     ? `<section class="une">
   <div class="conteneur une__grille">
     <article class="une__article">
-      <a href="${urlArticle(une)}" class="une__image-lien">${visuel(une, "une__image")}</a>
+      <a href="${urlArticle(une)}" class="une__image-lien" aria-label="${esc(brut(une.title))}">${visuel(une, "une__image", true)}</a>
       <span class="tag">${esc(une.type)}</span>
       <h1 class="une__titre"><a href="${urlArticle(une)}">${surligne(une.title)}</a></h1>
       ${une.chapo ? `<p class="une__chapo">${esc(une.chapo)}</p>` : ""}
@@ -428,7 +450,7 @@ function pageAccueil(ctx, { articles, breves, videos }) {
 </section>`;
 
   const contenu = [blocUne, ...t.ordre.filter((id) => blocs[id]).map((id) => blocs[id]())].join("\n");
-  const jsonld = JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: r.site.nom, url: ctx.url + "/" });
+  const jsonld = jsonLD({ "@context": "https://schema.org", "@type": "WebSite", name: r.site.nom, url: ctx.url + "/" });
 
   return page(ctx, { chemin: "/", courant: "une", identite: true, jsonld, contenu });
 }
@@ -449,10 +471,11 @@ function blocEcouter(lien) {
 }
 
 function partage(ctx, a, classe = "") {
-  const url = encodeURIComponent(ctx.url + urlArticle(a));
+  const adresse = urlAbsolue(ctx, urlArticle(a));
+  const url = encodeURIComponent(adresse);
   const texte = encodeURIComponent(brut(a.title) + " ");
   return `<div class="partage ${classe}">
-  <button type="button" class="btn-petit" data-copier="${ctx.url + urlArticle(a)}">Copier le lien</button>
+  <button type="button" class="btn-petit" data-copier="${esc(adresse)}">Copier le lien</button>
   <a class="btn-petit" href="https://wa.me/?text=${texte}${url}" target="_blank" rel="noopener">WhatsApp</a>
   <a class="btn-petit" href="https://www.facebook.com/sharer/sharer.php?u=${url}" target="_blank" rel="noopener">Facebook</a>
 </div>`;
@@ -481,7 +504,14 @@ function pageArticle(ctx, a, { articles }) {
   const corps = markdown(a.body || "").split("\n");
   const debut = corps.slice(0, 2).join("\n");
   const suite = corps.slice(2).join("\n");
-  const autres = articles.filter((x) => x !== a).slice(0, 3);
+  const candidats = articles.filter((x) => x !== a);
+  const liens = Array.isArray(a.articles_lies) ? a.articles_lies : [];
+  const choisis = liens.map((slug) => candidats.find((x) => x.slug === slug)).filter(Boolean);
+  const autres = [...new Set([
+    ...choisis,
+    ...candidats.filter((x) => x.type === a.type),
+    ...candidats.filter((x) => x.type !== a.type),
+  ])].slice(0, 3);
 
   const encadre = `<div class="encadre-nl" id="encadre-newsletter">
   <p class="encadre-nl__titre">Vous aimez cette histoire ?</p>
@@ -508,7 +538,7 @@ function pageArticle(ctx, a, { articles }) {
   </header>
   <div class="conteneur article__grille">
     <div class="article__principal">
-      ${a.image ? `<figure class="article__image"><img src="${esc(a.image)}" alt=""></figure>${a.credit ? `<p class="article__credit">${esc(a.credit)}</p>` : ""}` : ""}
+      ${a.image ? `<figure class="article__image"><img src="${esc(a.image)}" alt="${esc(a.image_alt || "")}" fetchpriority="high"></figure>${a.credit ? `<p class="article__credit">${esc(a.credit)}</p>` : ""}` : ""}
       <div class="prose">${debut}</div>
       ${encadre}
       ${suite ? `<div class="prose">${suite}</div>` : ""}
@@ -537,21 +567,23 @@ ${
 }
 ${popup(ctx)}`;
 
-  const jsonld = JSON.stringify({
+  const jsonld = jsonLD({
     "@context": "https://schema.org",
     "@type": "Article",
     headline: brut(a.title),
     description: a.chapo || "",
     datePublished: a.date,
-    image: ctx.url + (a.image || "/images/og-defaut.jpg"),
+    image: imageAbsolue(ctx, a.image),
+    mainEntityOfPage: { "@type": "WebPage", "@id": urlAbsolue(ctx, urlArticle(a)) },
     author: { "@type": "Organization", name: "Révisons Nos Classiques" },
-    publisher: { "@type": "Organization", name: "Révisons Nos Classiques" },
+    publisher: { "@type": "Organization", name: "Révisons Nos Classiques", logo: { "@type": "ImageObject", url: urlAbsolue(ctx, "/images/logo-rnc.png") } },
   });
 
   return page(ctx, {
     titre: a.title,
     description: a.chapo,
     image: a.image,
+    imageAlt: a.image_alt,
     chemin: urlArticle(a),
     courant: r.id,
     type: "article",

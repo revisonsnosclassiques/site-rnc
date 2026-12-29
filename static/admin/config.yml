@@ -225,10 +225,20 @@ collections:
         name: image
         widget: image
         required: false
+      - label: "Texte alternatif de l’image"
+        name: image_alt
+        widget: string
+        required: false
+        hint: "Décrivez brièvement ce que montre l’image, pour les lecteurs d’écran. Laissez vide uniquement si elle est décorative."
       - label: "Crédit de l'image"
         name: credit
         widget: string
         required: false
+      - label: "Articles liés (facultatif)"
+        name: articles_lies
+        widget: list
+        required: false
+        hint: "Pour lier un article précis, indiquez son identifiant (la partie de son adresse après /articles/)."
       - label: "À écouter"
         name: ecouter
         widget: string

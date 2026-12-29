@@ -3,7 +3,8 @@
 
 const fs = require("fs");
 const path = require("path");
-const { lireJSON, lireDossier, ecrire, copier } = require("./src/outils");
+const { createHash } = require("crypto");
+const { esc, lireJSON, lireDossier, ecrire, copier } = require("./src/outils");
 const g = require("./src/gabarits");
 
 const RACINE = __dirname;
@@ -15,7 +16,12 @@ const reglages = lireJSON(path.join(CONTENU, "reglages.json"));
 const url = (process.env.URL || reglages.site.url || "").replace(/\/$/, "");
 const accueil = lireJSON(path.join(CONTENU, "accueil.json"), {});
 const partenariats = lireJSON(path.join(CONTENU, "partenariats.json"), {});
-const ctx = { reglages, accueil, partenariats, url, version: Date.now().toString(36) };
+// Un nouvel article ne doit pas invalider le cache CSS/JS si ces fichiers n’ont pas changé.
+const assets = createHash("sha256");
+for (const fichier of ["static/css/style.css", "static/js/site.js"]) {
+  assets.update(fs.readFileSync(path.join(RACINE, fichier)));
+}
+const ctx = { reglages, accueil, partenariats, url, version: assets.digest("hex").slice(0, 12) };
 
 const parDate = (a, b) => new Date(b.date) - new Date(a.date);
 const articles = lireDossier(path.join(CONTENU, "articles")).filter((a) => !a.brouillon).sort(parDate);
@@ -76,7 +82,7 @@ publier("/404.html", g.page404(ctx));
 ecrire(
   path.join(SORTIE, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
-    .map((p) => `  <url><loc>${url}${p}</loc></url>`)
+    .map((p) => `  <url><loc>${esc(new URL(p, url + "/").href)}</loc></url>`)
     .join("\n")}\n</urlset>\n`
 );
 ecrire(path.join(SORTIE, "robots.txt"), `User-agent: *\nDisallow: /admin/\nSitemap: ${url}/sitemap.xml\n`);
