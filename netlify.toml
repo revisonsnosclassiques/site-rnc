@@ -15,3 +15,10 @@
   for = "/images/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# L’ancienne rubrique brèves est retirée du site. Les anciens liens
+# mènent au magazine plutôt qu’à une page morte.
+[[redirects]]
+  from = "/breves/*"
+  to = "/magazine/"
+  status = 301

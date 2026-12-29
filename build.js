@@ -25,7 +25,6 @@ const ctx = { reglages, accueil, partenariats, url, version: assets.digest("hex"
 
 const parDate = (a, b) => new Date(b.date) - new Date(a.date);
 const articles = lireDossier(path.join(CONTENU, "articles")).filter((a) => !a.brouillon).sort(parDate);
-const breves = lireDossier(path.join(CONTENU, "breves")).sort(parDate);
 const videos = (lireJSON(path.join(CONTENU, "videos.json"), { videos: [] }).videos || []).filter((v) => v && v.lien);
 
 fs.rmSync(SORTIE, { recursive: true, force: true });
@@ -38,12 +37,12 @@ function publier(chemin, html) {
   if (!chemin.endsWith(".html") && !chemin.includes("merci")) pages.push(chemin);
 }
 
-publier("/", g.pageAccueil(ctx, { articles, breves, videos }));
+publier("/", g.pageAccueil(ctx, { articles, videos }));
 
 // Les prototypes sont hors sitemap et ne doivent jamais être fusionnés en production.
 const { pageMaquette } = require("./src/maquettes-accueil");
 for (const mode of ["magazine", "communaute"]) {
-  ecrire(path.join(SORTIE, "maquettes", mode, "index.html"), pageMaquette(ctx, { articles, breves }, mode));
+  ecrire(path.join(SORTIE, "maquettes", mode, "index.html"), pageMaquette(ctx, { articles }, mode));
 }
 
 for (const a of articles) {
@@ -72,7 +71,6 @@ publier(
   })
 );
 
-publier("/breves/", g.pageBreves(ctx, breves));
 publier("/partenariats/", g.pagePartenariats(ctx));
 publier("/partenariats/merci/", g.pagePartenariatMerci(ctx));
 publier("/merci/", g.pageMerci(ctx));
@@ -94,7 +92,7 @@ ecrire(
 ecrire(path.join(SORTIE, "robots.txt"), `User-agent: *\nDisallow: /admin/\nSitemap: ${url}/sitemap.xml\n`);
 
 const n = (x, mot) => `${x} ${mot}${x > 1 ? "s" : ""}`;
-console.log(`Site construit : ${n(pages.length, "page")}, ${n(articles.length, "article")}, ${n(breves.length, "brève")}, ${n(videos.length, "vidéo")}.`);
+console.log(`Site construit : ${n(pages.length, "page")}, ${n(articles.length, "article")}, ${n(videos.length, "vidéo")}.`);
 if (!reglages.newsletter.action) {
   console.log("À faire : renseigner l'adresse du formulaire Brevo dans Réglages > Newsletter.");
 }

@@ -22,25 +22,16 @@ function barre(mode){
     <a href="/">Accueil actuel</a></div>
   </div>`;
 }
-function listeBreves(breves, articles) {
-  function texteBreve(b) {
-    if (b.texte) return b.texte;
-    if (b.lien) {
-      try {
-        const chemin = decodeURIComponent(new URL(b.lien, "https://revisonsnosclassiques.org").pathname);
-        return articles.find(a => urlArticle(a) === chemin)?.chapo || "";
-      } catch {}
-    }
-    return "";
-  }
-  return `<aside class="mock-breves"><div class="filet-titre"><h2 class="titre-petit">Les brèves</h2><a href="/breves/">Toutes</a></div>
-    <ol class="breves mock-breves-list">${breves.slice(0,5).map(b=>`<li class="mock-breve"><details>
-      <summary><span class="breves__date">${esc(dateCourte(b.date))}</span><span class="breves__titre">${esc(b.title)}</span><span class="mock-breve-icon" aria-hidden="true"></span></summary>
-      <div class="mock-breve-detail">${texteBreve(b) ? `<p>${esc(texteBreve(b)).replace(/\n/g,"<br>")}</p>` : ""}${b.lien ? `<a href="${esc(b.lien)}">Lire l’article complet ↗</a>` : ""}</div>
-    </details></li>`).join("")}</ol>
-    <a class="mock-more" href="/breves/">Toutes les brèves ↗</a></aside>`;
+function encartSoutien() {
+  return `<aside class="mock-support-aside" id="soutenir" aria-labelledby="titre-soutien">
+    <span class="mock-kicker"><span class="mock-dot"></span> MÉDIA INDÉPENDANT</span>
+    <h2 id="titre-soutien" class="titre-section">Soutenez le média que vous voulez voir grandir.</h2>
+    <p>En soutenant Révisons Nos Classiques, vous financez des enquêtes, des dossiers, des vidéos et un podcast. Vous faites vivre un média engagé sur la musique classique.</p>
+    <a class="btn btn--noir" href="${lienSoutien}" target="_blank" rel="noopener">Soutenir RNC sur Tipeee ↗</a>
+    <p class="mock-support-note">Chaque contribution compte.</p>
+  </aside>`;
 }
-function une(a,breves,mode,articles) {
+function une(a,mode) {
   if(!a)return "";
   return `<section class="mock-section mock-une" id="a-la-une"><div class="conteneur">
     ${mode === "communaute" ? '<div class="filet-titre mock-section-heading"><h2 class="titre-section">À la une</h2><a href="/magazine/">Tout le magazine</a></div>' : '<div class="mock-rubrique"><span class="mock-kicker"><span class="mock-dot"></span> À LA UNE</span><span class="mock-date">MUSIQUE · CULTURE · SOCIÉTÉ</span></div>'}
@@ -51,7 +42,7 @@ function une(a,breves,mode,articles) {
         ${a.chapo ? `<p class="mock-lead-chapo">${esc(a.chapo)}</p>` : ''}
         ${mode === "communaute" ? lien(urlArticle(a),"Lire l’article ↗","btn btn--contour") : ""}
       </article>
-      ${listeBreves(breves,articles)}
+      ${encartSoutien()}
     </div>
   </div></section>`;
 }
@@ -83,13 +74,6 @@ function newsletter() {
     <div class="mock-news-form"><label for="mock-email">Votre adresse email</label><div><input id="mock-email" type="email" placeholder="prenom@exemple.fr" aria-describedby="mock-form-note"><button type="button" class="btn btn--noir" id="mock-signup">Je m’inscris</button></div><p id="mock-form-note">Gratuit. Désinscription en un clic. Formulaire de démonstration.</p></div>
   </div></section>`;
 }
-function soutien(){
-  return `<section class="mock-section mock-soutien" id="soutenir"><div class="conteneur mock-soutien-grid">
-    <div><span class="tag">INDÉPENDANCE</span><h2 class="titre-section">Soutenez le média<br>que vous voulez <mark class="surligne">voir grandir.</mark></h2>
-      <p>Chaque contribution aide à financer les enquêtes, les dossiers, les vidéos et le podcast. RNC vit aussi grâce à celles et ceux qui le lisent.</p></div>
-    <div class="mock-soutien-cta"><p>Contribuez à votre rythme.</p><a class="btn btn--noir" href="${lienSoutien}" target="_blank" rel="noopener">Soutenir RNC sur Tipeee ↗</a></div>
-  </div></section>`;
-}
 function univers(ctx){
   const r=ctx.reglages;
   return `<section class="mock-section" id="videos"><div class="conteneur">
@@ -111,12 +95,12 @@ function manifeste(ctx) {
       <a class="mock-support-inline" href="#soutenir">Soutenir un média indépendant ↗</a>
     </div>${podcast(ctx,true)}</div></section>`;
 }
-function pageMaquette(ctx, { articles, breves },mode) {
+function pageMaquette(ctx, { articles },mode) {
   const lead=articles.find(a=>a.une)||articles[0];
   const recent=articles.filter(a=>a!==lead);
   const corps= mode === "magazine"
-    ? une(lead,breves,mode,articles)+articlesBloc(recent,mode)+podcast(ctx)+newsletter()+soutien()+univers(ctx)
-    : manifeste(ctx)+une(lead,breves,mode,articles)+newsletter()+articlesBloc(recent,mode)+soutien()+univers(ctx);
+    ? une(lead,mode)+articlesBloc(recent,mode)+podcast(ctx)+newsletter()+univers(ctx)
+    : manifeste(ctx)+une(lead,mode)+newsletter()+articlesBloc(recent,mode)+univers(ctx);
   return page(ctx,{
     titre: mode === "magazine" ? "Maquette A · Magazine" : "Maquette B · Communauté",courant:"une",
     chemin: "/maquettes/"+mode+"/", classe:"maquette-accueil maquette-"+mode,

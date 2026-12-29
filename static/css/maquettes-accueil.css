@@ -27,3 +27,10 @@
 .mock-breve-detail{padding:0 10px 16px 68px;color:var(--texte-2);font:400 18px/1.5 var(--f-lecture)}
 .mock-breve-detail a{display:inline-block;margin-top:8px;font:700 14px/1.35 var(--f-texte);text-underline-offset:3px}
 @media(max-width:480px){.mock-breve-detail{padding-left:0}}
+
+.mock-support-aside{background:var(--jaune);color:var(--encre);padding:clamp(22px,2.4vw,36px);display:flex;flex-direction:column;align-items:flex-start;gap:18px;border:2px solid var(--encre);scroll-margin-top:70px}
+.mock-support-aside .mock-dot{background:var(--encre)}
+.mock-support-aside .titre-section{font-size:clamp(31px,3.1vw,43px);line-height:1.09}
+.mock-support-aside p{font:400 21px/1.4 var(--f-lecture)}
+.mock-support-aside .btn{width:100%;margin-top:4px}
+.mock-support-aside .mock-support-note{font:700 13px/1.4 var(--f-texte)}

@@ -54,7 +54,7 @@ function navigation(ctx, courant) {
   const r = ctx.reglages;
   const lien = (href, libelle, id, externe) =>
     `<a href="${esc(href)}"${id === courant ? ' aria-current="page"' : ""}${externe ? ' target="_blank" rel="noopener"' : ""}>${libelle}</a>`;
-  const magazineActif = MAGAZINE.includes(courant) || courant === "magazine" || courant === "breves";
+  const magazineActif = MAGAZINE.includes(courant) || courant === "magazine";
   const items = [
     `<li><button type="button" class="nav__bouton${magazineActif ? " est-actif" : ""}" aria-expanded="false" aria-controls="menu-magazine">Magazine ${icone("chevron")}</button></li>`,
     `<li>${lien("/#videos", "Vidéos", "videos")}</li>`,
@@ -71,7 +71,7 @@ function navigation(ctx, courant) {
   <div class="conteneur nav__cadre">
     <ul class="nav__liste">${items.join("")}</ul>
     <div class="nav__panneau" id="menu-magazine" hidden>
-      <ul>${sousMenu}<li>${lien("/breves/", "Brèves archivées", "breves")}</li><li class="nav__tout">${lien("/magazine/", "Tout le magazine", "magazine")}</li></ul>
+      <ul>${sousMenu}<li class="nav__tout">${lien("/magazine/", "Tout le magazine", "magazine")}</li></ul>
     </div>
   </div>
 </nav>`;
@@ -110,7 +110,7 @@ function pied(ctx) {
       <p>${esc(r.site.slogan)}</p>
     </div>
     <div class="pied__colonnes">
-      <div><p class="pied__titre">Explorer</p><a href="/anecdotes/">Anecdotes</a><a href="/portraits/">Portraits</a><a href="/critiques/">Critiques de disques</a><a href="/billets/">Billets d'humeur</a><a href="/breves/">Brèves archivées</a><a href="/#livre">Le livre</a></div>
+      <div><p class="pied__titre">Explorer</p><a href="/anecdotes/">Anecdotes</a><a href="/portraits/">Portraits</a><a href="/critiques/">Critiques de disques</a><a href="/billets/">Billets d'humeur</a><a href="/#livre">Le livre</a></div>
       ${suivre ? `<div><p class="pied__titre">Suivre</p>${suivre}</div>` : ""}
       <div><p class="pied__titre">Infos</p><a href="/partenariats/">Partenariats</a><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a></div>
     </div>
@@ -151,18 +151,7 @@ function carteArticle(a) {
 </article>`;
 }
 
-function listeBreves(breves) {
-  return `<ol class="breves">${breves
-    .map(
-      (b) => `<li class="breves__item">
-  <span class="breves__date">${dateCourte(b.date)}</span>
-  <div>${b.lien ? `<a class="breves__titre" href="${esc(b.lien)}">${esc(b.title)}</a>` : `<p class="breves__titre">${esc(b.title)}</p>`}</div>
-</li>`
-    )
-    .join("")}</ol>`;
-}
-
-function encartSombre(ctx, id, titre = "Ne ratez plus aucune brève.", texte = "L'actu du milieu classique, résumée dans votre boîte mail.") {
+function encartSombre(ctx, id, titre = "Ne ratez plus aucune info.", texte = "L'actu du milieu classique, résumée dans votre boîte mail.") {
   return `<div class="encart-sombre">
   <p class="encart-sombre__titre">${titre}</p>
   <p class="encart-sombre__texte">${texte}</p>
@@ -257,11 +246,6 @@ ${
 // qui les enregistre dans content/accueil.json. Un champ laissé vide reprend ces valeurs.
 const ACCUEIL_DEFAUT = {
   ordre: ["newsletter", "a_lire", "livre", "videos", "opus", "partenaires", "final"],
-  breves: {
-    titre: "Les brèves",
-    encart_titre: "Ne ratez plus aucune brève.",
-    encart_texte: "L'actu du milieu classique, résumée dans votre boîte mail.",
-  },
   newsletter: {
     titre: "L'actu du classique, sans le vernis, dans votre boîte mail.",
     atouts: [
@@ -328,7 +312,7 @@ const titreClair = (ctx, texte) => surligne(jetons(ctx, texte));
 const titreJaune = (ctx, texte) => esc(jetons(ctx, texte)).replace(/==(.+?)==/g, '<mark class="surligne surligne--noir">$1</mark>');
 const titreSombre = (ctx, texte) => esc(jetons(ctx, texte)).replace(/==(.+?)==/g, '<span class="jaune">$1</span>');
 
-function pageAccueil(ctx, { articles, breves, videos }) {
+function pageAccueil(ctx, { articles, videos }) {
   const r = ctx.reglages;
   const t = fusion(ACCUEIL_DEFAUT, ctx.accueil || {});
   const une = articles.find((a) => a.une) || articles[0];
@@ -344,13 +328,12 @@ function pageAccueil(ctx, { articles, breves, videos }) {
       ${une.chapo ? `<p class="une__chapo">${esc(une.chapo)}</p>` : ""}
       <a class="btn btn--contour" href="${urlArticle(une)}">Lire l'article</a>
     </article>
-    <aside class="une__breves" aria-labelledby="titre-breves">
-      <div class="filet-titre">
-        <h2 id="titre-breves" class="titre-petit">${esc(t.breves.titre)}</h2>
-        <a href="/breves/">Toutes les brèves</a>
-      </div>
-      ${breves.length ? listeBreves(breves.slice(0, 5)) : '<p class="vide">Les premières brèves arrivent très vite.</p>'}
-      ${encartSombre(ctx, "email-breves", esc(t.breves.encart_titre), texteRiche(ctx, t.breves.encart_texte))}
+    <aside class="une__soutien" id="soutenir">
+      <span class="tag">Média indépendant</span>
+      <h2 class="titre-section">Soutenez le média que vous voulez voir grandir.</h2>
+      <p>En soutenant Révisons Nos Classiques, vous financez des enquêtes, des dossiers, des vidéos et un podcast.</p>
+      <a class="btn btn--noir" href="https://fr.tipeee.com/revisonsnosclassiques" target="_blank" rel="noopener">Soutenir RNC sur Tipeee ↗</a>
+      <p class="note">Chaque contribution compte.</p>
     </aside>
   </div>
 </section>`
@@ -615,32 +598,6 @@ function bandeNewsletterCompacte(ctx) {
 </section>`;
 }
 
-function pageBreves(ctx, breves) {
-  const contenu = `<section class="section">
-  <div class="conteneur conteneur--etroit">
-    <h1 class="titre-page">Les brèves</h1>
-    <p class="intro">L'actualité du milieu classique, résumée et commentée.</p>
-    ${
-      breves.length
-        ? `<ol class="breves breves--page">${breves
-            .map(
-              (b) => `<li class="breves__item">
-  <span class="breves__date">${dateFr(b.date)}</span>
-  <div>
-    <h2 class="breves__titre">${b.lien ? `<a href="${esc(b.lien)}">${esc(b.title)}</a>` : esc(b.title)}</h2>
-    ${b.texte ? `<p class="breves__texte">${esc(b.texte)}</p>` : ""}
-  </div>
-</li>`
-            )
-            .join("")}</ol>`
-        : '<p class="vide">Les premières brèves arrivent très vite.</p>'
-    }
-  </div>
-</section>
-${bandeNewsletterCompacte(ctx)}`;
-  return page(ctx, { titre: "Les brèves", description: "L'actualité du milieu classique, résumée et commentée.", chemin: "/breves/", courant: "breves", contenu });
-}
-
 // ---------- Partenariats ----------
 
 // Textes de la page Partenariats par défaut, modifiables dans l'administration
@@ -857,4 +814,4 @@ ${bandeNewsletterCompacte(ctx)}`;
   return page(ctx, { titre: "Page introuvable", chemin: "/404.html", contenu });
 }
 
-module.exports = { page, pageAccueil, pageArticle, pageRubrique, pageBreves, pagePartenariats, pageTexte, pageMerci, pagePartenariatMerci, page404, RUBRIQUES, MAGAZINE, ACCUEIL_DEFAUT, PARTENARIATS_DEFAUT, urlArticle };
+module.exports = { page, pageAccueil, pageArticle, pageRubrique, pagePartenariats, pageTexte, pageMerci, pagePartenariatMerci, page404, RUBRIQUES, MAGAZINE, ACCUEIL_DEFAUT, PARTENARIATS_DEFAUT, urlArticle };

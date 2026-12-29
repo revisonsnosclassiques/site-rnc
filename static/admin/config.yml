@@ -22,7 +22,7 @@ collections:
           - label: "Ordre des blocs"
             name: ordre
             widget: list
-            hint: "Faites glisser pour changer l'ordre, supprimez un bloc pour le masquer. L'article à la une et les brèves restent toujours en haut."
+            hint: "Faites glisser pour changer l'ordre, supprimez un bloc pour le masquer. L’article à la une et l’encart de soutien restent toujours en haut."
             field:
               label: Bloc
               name: bloc
@@ -35,14 +35,6 @@ collections:
                 - { label: "Opus", value: opus }
                 - { label: "Bandeau partenaires", value: partenaires }
                 - { label: "Inscription finale", value: final }
-          - label: "Colonne des brèves"
-            name: breves
-            widget: object
-            collapsed: true
-            fields:
-              - { label: Titre, name: titre, widget: string, required: false }
-              - { label: "Titre de l'encadré d'inscription", name: encart_titre, widget: string, required: false }
-              - { label: "Texte de l'encadré d'inscription", name: encart_texte, widget: text, required: false }
           - label: "Bande newsletter jaune"
             name: newsletter
             widget: object
@@ -254,23 +246,6 @@ collections:
         widget: boolean
         default: false
         required: false
-
-  - name: breves
-    label: Brèves
-    label_singular: Brève
-    description: "L'actualité du milieu classique. Les cinq plus récentes apparaissent sur l'accueil."
-    folder: content/breves
-    create: true
-    format: json
-    extension: json
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    summary: "{{title}}"
-    sortable_fields: [date, title]
-    fields:
-      - { label: Titre, name: title, widget: string }
-      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DDTHH:mm" }
-      - { label: "Texte (facultatif)", name: texte, widget: text, required: false }
-      - { label: "Lien (facultatif)", name: lien, widget: string, required: false }
 
   - name: videos
     label: Vidéos
