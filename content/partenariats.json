@@ -1,6 +1,6 @@
 {
   "hero": {
-    "titre": "Faites découvrir votre saison à ceux qui n'écoutent pas encore de classique.",
+    "titre": "Faites découvrir votre projet à ceux qui n’écoutent pas encore de classique.",
     "texte": "Révisons Nos Classiques raconte la musique classique avec impertinence, à une communauté de passionnés et de curieux. Artistes, festivals, orchestres, labels, salles de concert : inventons ensemble la façon d’en parler.",
     "bouton": "Demander le kit média"
   },
@@ -26,17 +26,22 @@
     "note": "Abonnés au {date} ; vues Instagram et Facebook {periode_vues}."
   },
   "references": {
-    "titre": "Ils nous ont fait confiance",
+    "titre": "Ils nous font confiance",
     "liste": [
       {
-        "nom": "Naïve",
-        "description": "Interview de la pianiste Stella Almondo autour de son album Liszt (2026).",
-        "logo": "",
-        "lien": ""
+        "nom": "Believe",
+        "logo": "/images/partenaires/believe.svg",
+        "lien": "https://www.believe.com/"
       },
       {
-        "nom": "Philopéra",
-        "description": "Promotion du concert inaugural."
+        "nom": "PhilOpéra",
+        "logo": "/images/partenaires/philopera.webp",
+        "lien": "https://philopera.paris/"
+      },
+      {
+        "nom": "L’Instant Donné",
+        "logo": "/images/partenaires/instant-donne.webp",
+        "lien": "https://www.instantdonne.net/"
       }
     ]
   },

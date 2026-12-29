@@ -595,7 +595,7 @@ function bandeNewsletterCompacte(ctx) {
 // (Pages du site > Page Partenariats), qui les enregistre dans content/partenariats.json.
 const PARTENARIATS_DEFAUT = {
   hero: {
-    titre: "Faites découvrir votre saison ==à ceux qui n'écoutent pas encore de classique.==",
+    titre: "Faites découvrir votre projet à ceux qui n’écoutent pas encore de classique.",
     texte:
       "Révisons Nos Classiques raconte la musique classique avec impertinence, chaque jour, à {abonnes} abonnés sur Instagram. Festivals, orchestres, labels, salles de concert : inventons ensemble la façon d'en parler.",
     bouton: "Demander le kit média",
@@ -610,7 +610,7 @@ const PARTENARIATS_DEFAUT = {
     note: "Abonnés au {date} ; vues Instagram et Facebook {periode_vues}.",
   },
   references: {
-    titre: "Ils nous ont fait confiance",
+    titre: "Ils nous font confiance",
     liste: [],
   },
   pourquoi: {
@@ -654,7 +654,7 @@ function pagePartenariats(ctx) {
     <ul class="references">${references
       .map((x) => {
         const nom = x.logo ? `<img src="${esc(x.logo)}" alt="${esc(x.nom)}" loading="lazy">` : `<span class="references__nom">${esc(x.nom)}</span>`;
-        return `<li>${x.lien ? `<a href="${esc(x.lien)}" target="_blank" rel="noopener">${nom}</a>` : nom}${x.description ? `<p>${texteRiche(ctx, x.description)}</p>` : ""}</li>`;
+        return `<li${x.logo ? ' class="references__avec-logo"' : ""}>${x.lien ? `<a href="${esc(x.lien)}" target="_blank" rel="noopener">${nom}</a>` : nom}${x.description ? `<p>${texteRiche(ctx, x.description)}</p>` : ""}</li>`;
       })
       .join("")}</ul>
   </div>
@@ -731,7 +731,7 @@ ${blocReferences}
 </section>`;
   return page(ctx, {
     titre: "Partenariats",
-    description: `Festivals, orchestres, labels : faites découvrir votre saison aux ${r.stats.abonnes} abonnés de Révisons Nos Classiques.`,
+    description: `Festivals, orchestres, labels : faites découvrir votre projet aux ${r.stats.abonnes} abonnés de Révisons Nos Classiques.`,
     chemin: "/partenariats/",
     courant: "partenariats",
     contenu,

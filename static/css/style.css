@@ -399,6 +399,12 @@ a.breves__titre:hover { text-decoration: underline; }
 .references li { border-top: 3px solid var(--encre); padding-top: 14px; }
 .references__nom { font-family: var(--f-titre); font-weight: 700; font-size: 30px; line-height: 1.05; text-transform: uppercase; }
 .references img { max-height: 56px; width: auto; }
+.references li.references__avec-logo { border: 0; padding: 18px; background: #000; min-height: 128px; display: flex; align-items: center; justify-content: center; }
+.references__avec-logo a { display: flex; align-items: center; justify-content: center; width: 100%; }
+.references__avec-logo img { display: block; width: auto; max-width: 90%; height: auto; max-height: 90px; object-fit: contain; }
+.references__avec-logo img[src$="believe.svg"] { width: 176px; }
+.references__avec-logo img[src$="philopera.webp"] { width: 112px; }
+.references__avec-logo img[src$="instant-donne.webp"] { width: 144px; }
 .references a { text-decoration: none; }
 .references a:hover .references__nom { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .references p { margin-top: 8px; font-size: 16px; line-height: 1.5; color: var(--texte-2); }
