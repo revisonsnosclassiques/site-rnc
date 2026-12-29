@@ -52,9 +52,26 @@ test("le sitemap, les canoniques et les fichiers réels concordent", () => {
 
 test("la une est nommée, prioritaire et les versions CSS/JS restent stables", () => {
   const html=read("index.html");
-  assert.match(html, /class="une__image-lien" aria-label="[^"]+"/);
-  assert.match(html, /class="une__image"[^>]+loading="eager" fetchpriority="high"/);
+  assert.match(html, /class="une__image-lien"[^>]+aria-label="[^"]+"/);
+  assert.match(html, /class="accueil-lead-photo"[^>]+fetchpriority="high" loading="eager"/);
   const version=html.match(/style\.css\?v=([a-f0-9]+)/)[1];
   build();
   assert.equal(read("index.html").match(/style\.css\?v=([a-f0-9]+)/)[1],version);
+});
+
+
+test("accueil final sans maquettes, six articles et formulaires cohérents", () => {
+  const html=read("index.html");
+  assert.equal((html.match(/class="accueil-card"/g)||[]).length,6);
+  assert.ok(html.includes('id="soutenir"'));
+  for(const id of ["podcast","newsletter","livre","videos"]) assert.ok(html.includes('id="'+id+'"'));
+  assert.ok(html.includes('linkedin.com/company/revisons-nos-classiques/'));
+  assert.ok(html.includes('logo-opus.svg'));
+  assert.ok(!html.includes("/maquettes/") && !html.includes("noindex,nofollow"));
+  assert.ok(!fs.existsSync(path.join(root,"dist/maquettes")));
+  assert.ok(!fs.existsSync(path.join(root,"dist/breves")));
+  const contact=read("partenariats/index.html");
+  assert.match(contact, /name="partenariat" method="POST" action="\/partenariats\/merci\/" data-netlify="true"/);
+  assert.match(html, /method="POST" action="https:\/\/[^"]+sibforms\.com/);
+  assert.ok(!read("merci/index.html").includes("10 scandales"));
 });

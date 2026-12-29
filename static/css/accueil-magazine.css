@@ -1,0 +1,46 @@
+/* Mise en page de l’accueil Magazine 2027. */
+.accueil-section{padding:40px 0}.accueil-section-heading{margin-bottom:24px}.accueil-rubrique{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:15px;margin-bottom:18px;border-bottom:1px solid var(--encre)}
+.accueil-kicker{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:900;letter-spacing:.04em}.accueil-dot{width:9px;height:9px;background:var(--rouge);display:inline-block}.accueil-date{color:var(--gris);font-size:13px;font-weight:700}.accueil-editorial-grid{display:grid;gap:32px}.accueil-lead>a{display:block}.accueil-lead-photo{width:100%;aspect-ratio:16/9;object-fit:cover}.accueil-lead-meta{display:flex;gap:14px;align-items:center;margin-top:18px}
+.accueil-lead-title{font:700 clamp(32px,4vw,55px)/1.15 var(--f-titre);text-transform:uppercase;margin-top:12px}.accueil-lead-title a{text-decoration:none}.accueil-lead-chapo{font:400 21px/1.4 var(--f-lecture);margin:14px 0 18px;max-width:740px}.accueil-breves .breves__item{padding:12px 0;grid-template-columns:58px 1fr}.accueil-breves .breves__titre{font-size:16px}.accueil-more{display:inline-block;font-size:14px;font-weight:700;margin-top:20px;text-underline-offset:3px}
+.accueil-cards{display:grid;gap:24px}.accueil-card{min-width:0}.accueil-card-link{display:block;text-decoration:none}.accueil-card-link:hover h3{text-decoration:underline;text-underline-offset:4px}.accueil-card-photo{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center}.accueil-card .tag{margin-top:12px}.accueil-card h3{font:700 25px/1.16 var(--f-titre);text-transform:uppercase;margin:10px 0}.accueil-card p{font:400 17px/1.45 var(--f-lecture);margin-top:7px}.accueil-card .accueil-date{display:block}
+.accueil-podcast{background:var(--encre);color:var(--blanc);padding:38px 0;scroll-margin-top:70px}.accueil-podcast-grid{display:grid;gap:24px;align-items:center}.accueil-podcast-cover{min-height:230px;background:var(--jaune);color:var(--encre);padding:24px;border:3px solid var(--encre);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.accueil-podcast-cover p{font-size:11px;font-weight:900;letter-spacing:.05em}.accueil-podcast-symbol{font-size:85px;line-height:1;font-family:Georgia,serif}.accueil-podcast-cover span{font:700 37px/1 var(--f-titre)}.accueil-podcast-copy .titre-section{margin:12px 0 15px}.accueil-podcast-copy p{color:var(--papier-clair);max-width:650px;font:400 22px/1.45 var(--f-lecture);margin-bottom:20px}
+.accueil-newsletter{background:var(--jaune);padding:40px 0;scroll-margin-top:60px}.accueil-newsletter-grid{display:grid;gap:24px;align-items:center}.accueil-newsletter .titre-section{margin:10px 0;font-size:clamp(28px,3.8vw,48px)}.accueil-newsletter p{max-width:610px;font-size:16px}.accueil-news-form{background:var(--blanc);padding:18px;border:2px solid var(--encre);box-shadow:6px 6px 0 var(--encre)}.accueil-news-form label{font-size:14px;font-weight:900}.accueil-news-form>div{display:grid;gap:8px;margin:10px 0}.accueil-news-form input{border:2px solid var(--encre);padding:12px;min-width:0;width:100%}.accueil-news-form p{font-size:12px;color:var(--gris)}
+.accueil-univers-grid{display:grid;gap:20px}.accueil-univers-grid article{border:2px solid var(--encre);padding:20px}.accueil-univers-grid h3{font:700 25px/1.08 var(--f-titre);margin:12px 0;text-transform:uppercase}.accueil-univers-grid p{font-size:15px;margin-bottom:14px}.accueil-univers-livre{display:grid;grid-template-columns:100px 1fr;gap:16px;align-items:center}.accueil-univers-livre img{width:100%;height:auto}.accueil-univers-card .btn,.accueil-univers-livre .btn{font-size:14px;min-height:42px;padding:8px 12px}.accueil-univers-opus{background:var(--encre);color:var(--blanc)}.accueil-partners{padding:35px 0}.accueil-partners .titre-section{font-size:35px}.accueil-fallback{display:grid;place-items:center;background:var(--papier-clair)}.accueil-fallback img{width:24%;height:auto}
+@media(min-width:650px){.accueil-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.accueil-news-form>div{grid-template-columns:minmax(0,1fr) auto}.accueil-univers-grid{grid-template-columns:1fr 1fr}.accueil-univers-livre{grid-column:span 2}}
+@media(min-width:900px){.accueil-section{padding:48px 0}.accueil-une{padding-top:32px}.accueil-editorial-grid{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:34px}.accueil-breves{border-left:1px solid var(--filet);padding-left:26px}.accueil-lead-photo{aspect-ratio:2.08/1}.accueil-recent{padding-top:18px}.accueil-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.accueil-podcast-grid{grid-template-columns:minmax(220px,.55fr) 1.45fr;gap:36px}.accueil-newsletter-grid,.accueil-soutien-grid{grid-template-columns:1.15fr 1fr;gap:32px}.accueil-manifeste-grid{grid-template-columns:1.55fr 1fr;gap:34px;align-items:center}.accueil-univers-grid{grid-template-columns:1.45fr 1fr 1fr}.accueil-univers-livre{grid-column:auto}.accueil-univers-grid article{min-width:0}}
+@media(max-width:480px){.accueil-rubrique .accueil-date{display:none}.accueil-univers-livre{grid-template-columns:76px 1fr}.accueil-preview-bar strong{font-size:11px}.accueil-preview-bar a{font-size:11px;padding:4px 7px}.accueil-soutien .titre-section br{display:none}.accueil-manifeste-copy .titre-geant{font-size:37px}.accueil-news-form .btn{width:100%}}
+
+
+.accueil-support-aside{background:var(--jaune);color:var(--encre);padding:clamp(22px,2.4vw,36px);display:flex;flex-direction:column;align-items:flex-start;gap:18px;border:2px solid var(--encre);scroll-margin-top:70px}
+.accueil-support-aside .accueil-dot{background:var(--encre)}
+.accueil-support-aside .titre-section{font-size:clamp(31px,3.1vw,43px);line-height:1.16}
+.accueil-support-aside p{font:400 21px/1.4 var(--f-lecture)}
+.accueil-support-aside .btn{width:100%;margin-top:4px}
+.accueil-support-aside .accueil-support-note{font:700 13px/1.4 var(--f-texte)}
+
+.accueil-news-form .form-nl{margin:0;display:block}
+.accueil-news-form .form-nl label{display:block}
+.accueil-news-form .form-nl__ligne{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+@media(min-width:650px){.accueil-news-form .form-nl__ligne{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch}}
+.accueil-news-form .form-nl__note{margin-top:10px}
+
+.accueil-opus-logo { display:block; width:100%; height:auto; margin:0 0 16px; }
+.accueil-univers-grid h3 { line-height:1.16; }
+
+/* Centrage vertical de la carte Vidéos, sans déplacer le livre ou Opus. */
+.accueil-univers-card:not(.accueil-univers-opus) { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+
+/* Couverture éditoriale du podcast : le jaune devient un accent plutôt qu’un aplat. */
+.accueil-podcast-cover { min-height: 0; aspect-ratio: 1 / 1; background: var(--papier-clair); color: var(--encre); border: 0; border-top: 10px solid var(--jaune); padding: clamp(17px,2.1vw,28px); display:flex; flex-direction:column; justify-content:space-between; gap: 12px; }
+.accueil-podcast-cover .accueil-podcast-brand { font-size: 11px; font-weight:900; letter-spacing:.03em; border-bottom:1px solid var(--encre); padding-bottom:9px; }
+.accueil-podcast-visual { display:flex; align-items:center; gap:12px; }
+.accueil-podcast-wave { display:flex; height:45px; width:80px; padding:5px 9px; justify-content:center; align-items:center; gap:5px; background:var(--jaune); }
+.accueil-podcast-wave i { display:block; width:4px; background:var(--encre); height:35%; }
+.accueil-podcast-wave i:nth-child(2),.accueil-podcast-wave i:nth-child(6) { height:60%; }
+.accueil-podcast-wave i:nth-child(3),.accueil-podcast-wave i:nth-child(5) { height:80%; }
+.accueil-podcast-wave i:nth-child(4) { height:100%; }
+.accueil-podcast-cover .accueil-podcast-kicker { font:900 11px/1.1 var(--f-texte); letter-spacing:.06em; }
+.accueil-podcast-cover .accueil-podcast-cover-title { font:700 clamp(28px,3vw,46px)/1.15 var(--f-titre); letter-spacing:-.02em; }
+.accueil-podcast-cover .accueil-podcast-cover-bottom { display:flex; justify-content:space-between; border-top:1px solid var(--encre); padding-top:9px; font:900 10px/1.2 var(--f-texte); }
+.accueil-podcast-cover-bottom span { font:inherit; }
+@media (max-width: 899px) { .accueil-podcast-grid .accueil-podcast-cover { width:min(100%,320px); } }

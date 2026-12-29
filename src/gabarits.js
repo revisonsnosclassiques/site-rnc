@@ -135,7 +135,7 @@ function formNewsletter(ctx, { id, variante = "clair", bouton = "Je m'inscris", 
 
 function visuel(a, classe = "", prioritaire = false) {
   if (a.image) {
-    return `<img class="${classe}" src="${esc(a.image)}" alt="" ${prioritaire ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
+    return `<img class="${classe}" src="${esc(a.image)}" alt="" data-image-repli ${prioritaire ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
   }
   return `<div class="${classe} visuel-vide" aria-hidden="true"><img src="/images/logo-rnc.png" alt=""></div>`;
 }
@@ -512,7 +512,7 @@ function pageArticle(ctx, a, { articles }) {
   </header>
   <div class="conteneur article__grille">
     <div class="article__principal">
-      ${a.image ? `<figure class="article__image"><img src="${esc(a.image)}" alt="${esc(a.image_alt || "")}" fetchpriority="high"></figure>${a.credit ? `<p class="article__credit">${esc(a.credit)}</p>` : ""}` : ""}
+      ${a.image ? `<figure class="article__image"><img src="${esc(a.image)}" alt="${esc(a.image_alt || "")}" data-image-repli fetchpriority="high"></figure>${a.credit ? `<p class="article__credit">${esc(a.credit)}</p>` : ""}` : ""}
       <div class="prose">${debut}</div>
       ${encadre}
       ${suite ? `<div class="prose">${suite}</div>` : ""}

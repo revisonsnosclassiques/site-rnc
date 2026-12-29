@@ -29,22 +29,19 @@ collections:
               widget: select
               options:
                 - { label: "Bande newsletter jaune", value: newsletter }
-                - { label: "À lire aussi et podcast", value: a_lire }
-                - { label: "Le livre", value: livre }
-                - { label: "Vidéos", value: videos }
-                - { label: "Opus", value: opus }
+                - { label: "À lire maintenant", value: a_lire }
+                - { label: "Podcast", value: podcast }
+                - { label: "Tout l’univers RNC", value: univers }
                 - { label: "Bandeau partenaires", value: partenaires }
-                - { label: "Inscription finale", value: final }
           - label: "Bande newsletter jaune"
             name: newsletter
             widget: object
             collapsed: true
             fields:
               - { label: Titre, name: titre, widget: string, required: false }
-              - { label: "Arguments (une ligne par argument)", name: atouts, widget: list, field: { label: Argument, name: atout, widget: string }, required: false }
-              - { label: "Phrase sous les arguments", name: preuve, widget: string, required: false, hint: "**texte** met en gras." }
+              - { label: Texte, name: texte, widget: text, required: false }
               - { label: "Texte du bouton", name: bouton, widget: string, required: false }
-          - label: "À lire aussi"
+          - label: "À lire maintenant"
             name: a_lire
             widget: object
             collapsed: true
@@ -58,14 +55,14 @@ collections:
               - { label: "Titre avant la sortie", name: titre, widget: string, required: false }
               - { label: "Titre une fois le podcast en ligne", name: titre_en_ligne, widget: string, required: false }
               - { label: Texte, name: texte, widget: text, required: false }
+              - { label: "Épisode mis en avant", name: episode, widget: string, required: false }
           - label: "Le livre"
             name: livre
             widget: object
             collapsed: true
             fields:
               - { label: Titre, name: titre, widget: string, required: false }
-              - { label: "Texte de présentation", name: texte, widget: text, required: false }
-              - { label: "Informations (éditeur, pages)", name: infos, widget: string, required: false, hint: "Le prix des réglages s'ajoute automatiquement." }
+              - { label: "Informations (éditeur, pages)", name: infos, widget: string, required: false }
               - { label: "Texte du bouton", name: bouton, widget: string, required: false }
           - label: "Vidéos"
             name: videos
@@ -74,7 +71,6 @@ collections:
             fields:
               - { label: Titre, name: titre, widget: string, required: false }
               - { label: Texte, name: texte, widget: text, required: false }
-              - { label: "Message quand il n'y a pas encore de vidéo", name: vide, widget: text, required: false }
           - label: "Opus"
             name: opus
             widget: object
@@ -90,14 +86,14 @@ collections:
               - { label: Titre, name: titre, widget: string, required: false }
               - { label: Texte, name: texte, widget: text, required: false }
               - { label: "Texte du bouton", name: bouton, widget: string, required: false }
-          - label: "Inscription finale"
-            name: final
+          - label: "Encart de soutien"
+            name: soutien
             widget: object
             collapsed: true
             fields:
-              - { label: Titre, name: titre, widget: string, required: false, hint: "Le passage entouré de == s'affiche en jaune." }
-              - { label: Texte, name: texte, widget: string, required: false }
-              - { label: "Texte du bouton", name: bouton, widget: string, required: false }
+              - { label: Titre, name: titre, widget: string, required: false }
+              - { label: Texte, name: texte, widget: text, required: false }
+              - { label: Lien Tipeee, name: lien, widget: string, required: false }
       - label: "Page Partenariats"
         name: partenariats
         file: content/partenariats.json

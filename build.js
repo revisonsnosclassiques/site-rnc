@@ -18,7 +18,7 @@ const accueil = lireJSON(path.join(CONTENU, "accueil.json"), {});
 const partenariats = lireJSON(path.join(CONTENU, "partenariats.json"), {});
 // Un nouvel article ne doit pas invalider le cache CSS/JS si ces fichiers n’ont pas changé.
 const assets = createHash("sha256");
-for (const fichier of ["static/css/style.css", "static/js/site.js"]) {
+for (const fichier of ["static/css/style.css", "static/css/accueil-magazine.css", "static/js/site.js"]) {
   assets.update(fs.readFileSync(path.join(RACINE, fichier)));
 }
 const ctx = { reglages, accueil, partenariats, url, version: assets.digest("hex").slice(0, 12) };
@@ -37,13 +37,8 @@ function publier(chemin, html) {
   if (!chemin.endsWith(".html") && !chemin.includes("merci")) pages.push(chemin);
 }
 
-publier("/", g.pageAccueil(ctx, { articles, videos }));
-
-// Les prototypes sont hors sitemap et ne doivent jamais être fusionnés en production.
-const { pageMaquette } = require("./src/maquettes-accueil");
-for (const mode of ["magazine", "communaute"]) {
-  ecrire(path.join(SORTIE, "maquettes", mode, "index.html"), pageMaquette(ctx, { articles }, mode));
-}
+const { pageAccueilMagazine } = require("./src/accueil-magazine");
+publier("/", pageAccueilMagazine(ctx, { articles, videos }));
 
 for (const a of articles) {
   publier(g.urlArticle(a), g.pageArticle(ctx, a, { articles }));
@@ -54,7 +49,7 @@ for (const [type, r] of Object.entries(g.RUBRIQUES)) {
     billets: "Ce qui cloche dans les institutions culturelles, dit sans détour.",
     portraits: "Des vies de musiciens hors du commun, racontées en quelques minutes.",
     anecdotes: "L'histoire improbable qui se cache derrière un nom ou une œuvre.",
-    critiques: "Les disques du moment passés au crible.",
+    critiques: "Disques, concerts et spectacles : nos critiques.",
   }[r.id];
   publier(r.chemin, g.pageRubrique(ctx, { id: r.id, titre: r.titre, intro, chemin: r.chemin, articles: articles.filter((a) => a.type === type) }));
 }
@@ -65,7 +60,7 @@ publier(
   g.pageRubrique(ctx, {
     id: "magazine",
     titre: "Le magazine",
-    intro: "Anecdotes, portraits, critiques de disques et billets d'humeur : la musique classique racontée autrement.",
+    intro: "Anecdotes, portraits, critiques et billets d'humeur : la musique classique racontée autrement.",
     chemin: "/magazine/",
     articles: articles.filter((a) => typesMagazine.includes(a.type)),
   })

@@ -453,3 +453,5 @@ a.breves__titre:hover { text-decoration: underline; }
 /* La pochette de disque reste entière, y compris dans les cartes de ratio horizontal. */
 img[src$="/je-chante-la-nuit.webp"] { object-fit: contain; object-position: center; background: #10191e; }
 .article__image img[src$="/je-chante-la-nuit.webp"] { max-height: 600px; }
+
+.image-repli { object-fit: contain !important; background: var(--papier-clair); }
