@@ -56,7 +56,6 @@ function navigation(ctx, courant) {
     `<a href="${esc(href)}"${id === courant ? ' aria-current="page"' : ""}${externe ? ' target="_blank" rel="noopener"' : ""}>${libelle}</a>`;
   const magazineActif = MAGAZINE.includes(courant) || courant === "magazine" || courant === "breves";
   const items = [
-    `<li>${lien("/", "À la une", "une")}</li>`,
     `<li><button type="button" class="nav__bouton${magazineActif ? " est-actif" : ""}" aria-expanded="false" aria-controls="menu-magazine">Magazine ${icone("chevron")}</button></li>`,
     `<li>${lien("/#videos", "Vidéos", "videos")}</li>`,
     `<li>${lien(r.podcast.lien || "/#podcast", "Podcast", "podcast", !!r.podcast.lien)}</li>`,
