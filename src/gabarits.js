@@ -8,7 +8,7 @@ const RUBRIQUES = {
   "Billet d'humeur": { id: "billets", chemin: "/billets/", titre: "Billets d'humeur" },
   Portrait: { id: "portraits", chemin: "/portraits/", titre: "Portraits" },
   Anecdote: { id: "anecdotes", chemin: "/anecdotes/", titre: "Anecdotes" },
-  Critique: { id: "critiques", chemin: "/critiques/", titre: "Critiques de disques" },
+  Critique: { id: "critiques", chemin: "/critiques/", titre: "Critique" },
 };
 
 // Rubriques regroupées dans le menu déroulant « Magazine », dans cet ordre.
@@ -109,7 +109,7 @@ function pied(ctx) {
       <p>${esc(r.site.slogan)}</p>
     </div>
     <div class="pied__colonnes">
-      <div><p class="pied__titre">Explorer</p><a href="/anecdotes/">Anecdotes</a><a href="/portraits/">Portraits</a><a href="/critiques/">Critiques de disques</a><a href="/billets/">Billets d'humeur</a><a href="/#livre">Le livre</a></div>
+      <div><p class="pied__titre">Explorer</p><a href="/anecdotes/">Anecdotes</a><a href="/portraits/">Portraits</a><a href="/critiques/">Critique</a><a href="/billets/">Billets d'humeur</a><a href="/#livre">Le livre</a></div>
       ${suivre ? `<div><p class="pied__titre">Suivre</p>${suivre}</div>` : ""}
       <div><p class="pied__titre">Infos</p><a href="/partenariats/">Partenariats</a><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a></div>
     </div>

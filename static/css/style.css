@@ -449,3 +449,7 @@ a.breves__titre:hover { text-decoration: underline; }
 .une__soutien .titre-section{font-size:clamp(31px,3.1vw,43px)}
 .une__soutien p:not(.note){font:400 21px/1.4 var(--f-lecture)}
 .une__soutien .btn{width:100%}
+
+/* La pochette de disque reste entière, y compris dans les cartes de ratio horizontal. */
+img[src$="/je-chante-la-nuit.webp"] { object-fit: contain; object-position: center; background: #10191e; }
+.article__image img[src$="/je-chante-la-nuit.webp"] { max-height: 600px; }
