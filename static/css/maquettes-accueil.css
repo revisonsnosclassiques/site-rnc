@@ -46,3 +46,20 @@
 
 /* Centrage vertical de la carte Vidéos, sans déplacer le livre ou Opus. */
 .mock-univers-card:not(.mock-univers-opus) { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+
+/* Couverture éditoriale du podcast : le jaune devient un accent plutôt qu’un aplat. */
+.mock-podcast-cover { min-height: 0; aspect-ratio: 1 / 1; background: var(--papier-clair); color: var(--encre); border: 0; border-top: 10px solid var(--jaune); padding: clamp(17px,2.1vw,28px); display:flex; flex-direction:column; justify-content:space-between; gap: 12px; }
+.mock-podcast-cover .mock-podcast-brand { font-size: 11px; font-weight:900; letter-spacing:.03em; border-bottom:1px solid var(--encre); padding-bottom:9px; }
+.mock-podcast-visual { display:flex; align-items:center; gap:12px; }
+.mock-podcast-wave { display:flex; height:45px; width:80px; padding:5px 9px; justify-content:center; align-items:center; gap:5px; background:var(--jaune); }
+.mock-podcast-wave i { display:block; width:4px; background:var(--encre); height:35%; }
+.mock-podcast-wave i:nth-child(2),.mock-podcast-wave i:nth-child(6) { height:60%; }
+.mock-podcast-wave i:nth-child(3),.mock-podcast-wave i:nth-child(5) { height:80%; }
+.mock-podcast-wave i:nth-child(4) { height:100%; }
+.mock-podcast-cover .mock-podcast-kicker { font:900 11px/1.1 var(--f-ui); letter-spacing:.06em; }
+.mock-podcast-cover .mock-podcast-cover-title { font:700 clamp(28px,3vw,46px)/1.07 var(--f-titre); letter-spacing:-.02em; }
+.mock-podcast-cover .mock-podcast-cover-bottom { display:flex; justify-content:space-between; border-top:1px solid var(--encre); padding-top:9px; font:900 10px/1.2 var(--f-ui); }
+.mock-podcast-cover-bottom span { font:inherit; }
+.mock-podcast--compact .mock-podcast-cover { display:flex; flex-direction:column; gap:9px; aspect-ratio:auto; padding:14px; }
+.mock-podcast--compact .mock-podcast-cover .mock-podcast-cover-title { font-size:29px; }
+@media (max-width: 899px) { .mock-podcast-grid .mock-podcast-cover { width:min(100%,320px); } }
