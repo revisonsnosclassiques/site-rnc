@@ -43,3 +43,6 @@
 
 .mock-opus-logo { display:block; width:100%; height:auto; margin:0 0 16px; }
 .mock-univers-grid h3 { line-height:1.16; }
+
+/* Centrage vertical de la carte Vidéos, sans déplacer le livre ou Opus. */
+.mock-univers-card:not(.mock-univers-opus) { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
