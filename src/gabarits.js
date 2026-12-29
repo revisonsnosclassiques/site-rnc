@@ -8,7 +8,7 @@ const RUBRIQUES = {
   "Billet d'humeur": { id: "billets", chemin: "/billets/", titre: "Billets d'humeur" },
   Portrait: { id: "portraits", chemin: "/portraits/", titre: "Portraits" },
   Anecdote: { id: "anecdotes", chemin: "/anecdotes/", titre: "Anecdotes" },
-  Critique: { id: "critiques", chemin: "/critiques/", titre: "Critiques de disques" },
+  Critique: { id: "critiques", chemin: "/critiques/", titre: "Critique" },
 };
 
 // Rubriques regroupées dans le menu déroulant « Magazine », dans cet ordre.
@@ -16,6 +16,25 @@ const MAGAZINE = ["actu", "anecdotes", "portraits", "critiques", "billets"];
 
 const urlArticle = (a) => `/articles/${a.slug}/`;
 const rubrique = (a) => RUBRIQUES[a.type] || RUBRIQUES.Anecdote;
+
+// Les images éditoriales peuvent être hébergées sur le site ou sur un domaine tiers.
+function imageAbsolue(ctx, image) {
+  const repli = new URL("/images/og-defaut.jpg", ctx.url).href;
+  if (!image) return repli;
+  try {
+    const url = new URL(image, ctx.url + "/");
+    return /^https?:$/.test(url.protocol) ? url.href : repli;
+  } catch {
+    return repli;
+  }
+}
+function urlAbsolue(ctx, chemin) {
+  return new URL(chemin, ctx.url + "/").href;
+}
+function jsonLD(donnees) {
+  // Neutralise la fermeture d'une balise script dans un texte éditorial.
+  return JSON.stringify(donnees).replace(/</g, "\\u003c");
+}
 
 // ---------- Morceaux communs ----------
 
@@ -35,14 +54,11 @@ function navigation(ctx, courant) {
   const r = ctx.reglages;
   const lien = (href, libelle, id, externe) =>
     `<a href="${esc(href)}"${id === courant ? ' aria-current="page"' : ""}${externe ? ' target="_blank" rel="noopener"' : ""}>${libelle}</a>`;
-  const magazineActif = MAGAZINE.includes(courant) || courant === "magazine" || courant === "breves";
+  const magazineActif = MAGAZINE.includes(courant) || courant === "magazine";
   const items = [
-    `<li>${lien("/", "À la une", "une")}</li>`,
     `<li><button type="button" class="nav__bouton${magazineActif ? " est-actif" : ""}" aria-expanded="false" aria-controls="menu-magazine">Magazine ${icone("chevron")}</button></li>`,
-    `<li>${lien("/#videos", "Vidéos", "videos")}</li>`,
     `<li>${lien(r.podcast.lien || "/#podcast", "Podcast", "podcast", !!r.podcast.lien)}</li>`,
   ];
-  if (r.reseaux.spotify) items.push(`<li>${lien(r.reseaux.spotify, "Playlists", "playlists", true)}</li>`);
   items.push(`<li>${lien("/#livre", "Le livre", "livre")}</li>`);
   if (r.opus.lien) items.push(`<li>${lien(r.opus.lien, "Opus", "opus", true)}</li>`);
   items.push(`<li class="nav__droite">${lien("/partenariats/", "Partenariats", "partenariats")}</li>`);
@@ -53,7 +69,7 @@ function navigation(ctx, courant) {
   <div class="conteneur nav__cadre">
     <ul class="nav__liste">${items.join("")}</ul>
     <div class="nav__panneau" id="menu-magazine" hidden>
-      <ul>${sousMenu}<li>${lien("/breves/", "Brèves archivées", "breves")}</li><li class="nav__tout">${lien("/magazine/", "Tout le magazine", "magazine")}</li></ul>
+      <ul>${sousMenu}<li class="nav__tout">${lien("/magazine/", "Tout le magazine", "magazine")}</li></ul>
     </div>
   </div>
 </nav>`;
@@ -80,6 +96,7 @@ function pied(ctx) {
   const suivre = [
     r.reseaux.instagram && `<a href="${esc(r.reseaux.instagram)}" target="_blank" rel="noopener">Instagram</a>`,
     r.reseaux.facebook && `<a href="${esc(r.reseaux.facebook)}" target="_blank" rel="noopener">Facebook</a>`,
+    r.reseaux.linkedin && `<a href="${esc(r.reseaux.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`,
     r.reseaux.spotify && `<a href="${esc(r.reseaux.spotify)}" target="_blank" rel="noopener">Playlists Spotify</a>`,
     (r.playlists || {}).lien && `<a href="${esc(r.playlists.lien)}" target="_blank" rel="noopener">Playlists Spotify</a>`,
   ]
@@ -92,7 +109,7 @@ function pied(ctx) {
       <p>${esc(r.site.slogan)}</p>
     </div>
     <div class="pied__colonnes">
-      <div><p class="pied__titre">Explorer</p><a href="/anecdotes/">Anecdotes</a><a href="/portraits/">Portraits</a><a href="/critiques/">Critiques de disques</a><a href="/billets/">Billets d'humeur</a><a href="/breves/">Brèves archivées</a><a href="/#livre">Le livre</a></div>
+      <div><p class="pied__titre">Explorer</p><a href="/anecdotes/">Anecdotes</a><a href="/portraits/">Portraits</a><a href="/critiques/">Critique</a><a href="/billets/">Billets d'humeur</a><a href="/#livre">Le livre</a></div>
       ${suivre ? `<div><p class="pied__titre">Suivre</p>${suivre}</div>` : ""}
       <div><p class="pied__titre">Infos</p><a href="/partenariats/">Partenariats</a><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a></div>
     </div>
@@ -103,7 +120,8 @@ function pied(ctx) {
 
 function formNewsletter(ctx, { id, variante = "clair", bouton = "Je m'inscris", note = true, colonne = false }) {
   const action = ctx.reglages.newsletter.action;
-  const nom = action ? ' name="EMAIL"' : "";
+  if (!action) return '<p class="form-nl__note">Les inscriptions sont temporairement indisponibles.</p>';
+  const nom = ' name="EMAIL"';
   return `<form class="form-nl form-nl--${variante}${colonne ? " form-nl--colonne" : ""}" method="${action ? "POST" : "GET"}" action="${action ? esc(action) : "/merci/"}" data-newsletter>
   <label for="${id}">Votre adresse email</label>
   <div class="form-nl__ligne">
@@ -115,9 +133,9 @@ function formNewsletter(ctx, { id, variante = "clair", bouton = "Je m'inscris", 
 </form>`;
 }
 
-function visuel(a, classe = "") {
+function visuel(a, classe = "", prioritaire = false) {
   if (a.image) {
-    return `<img class="${classe}" src="${esc(a.image)}" alt="" loading="lazy">`;
+    return `<img class="${classe}" src="${esc(a.image)}" alt="" data-image-repli ${prioritaire ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
   }
   return `<div class="${classe} visuel-vide" aria-hidden="true"><img src="/images/logo-rnc.png" alt=""></div>`;
 }
@@ -133,29 +151,11 @@ function carteArticle(a) {
 </article>`;
 }
 
-function listeBreves(breves) {
-  return `<ol class="breves">${breves
-    .map(
-      (b) => `<li class="breves__item">
-  <span class="breves__date">${dateCourte(b.date)}</span>
-  <div>${b.lien ? `<a class="breves__titre" href="${esc(b.lien)}">${esc(b.title)}</a>` : `<p class="breves__titre">${esc(b.title)}</p>`}</div>
-</li>`
-    )
-    .join("")}</ol>`;
-}
-
-function encartSombre(ctx, id, titre = "Ne ratez plus aucune brève.", texte = "L'actu du milieu classique, résumée dans votre boîte mail.") {
+function encartSombre(ctx, id, titre = "Ne ratez plus aucune info.", texte = "L'actu du milieu classique, résumée dans votre boîte mail.") {
   return `<div class="encart-sombre">
   <p class="encart-sombre__titre">${titre}</p>
   <p class="encart-sombre__texte">${texte}</p>
   ${formNewsletter(ctx, { id, variante: "sombre", note: false, colonne: true })}
-</div>`;
-}
-
-function blocCadeau(ctx) {
-  return `<div class="cadeau">
-  <div class="cadeau__couv" aria-hidden="true"><img src="/images/logo-rnc.png" alt=""><span>10 scandales</span></div>
-  <div><p class="cadeau__label">En cadeau à l'inscription</p><p class="cadeau__titre">Le guide « ${esc(ctx.reglages.newsletter.cadeau)} »</p></div>
 </div>`;
 }
 
@@ -182,12 +182,12 @@ function blocLivre(ctx, t) {
 
 // ---------- Mise en page générale ----------
 
-function page(ctx, { titre, description, image, chemin, contenu, courant, classe = "", type = "website", jsonld = "", identite = false }) {
+function page(ctx, { titre, description, image, imageAlt, chemin, contenu, courant, classe = "", type = "website", jsonld = "", identite = false }) {
   const r = ctx.reglages;
   const titreComplet = titre ? `${brut(titre)} | ${r.site.nom}` : `${r.site.nom} : ${r.site.slogan}`;
   const desc = description || r.site.description;
-  const urlPage = ctx.url + chemin;
-  const img = ctx.url + (image || "/images/og-defaut.jpg");
+  const urlPage = urlAbsolue(ctx, chemin);
+  const img = imageAbsolue(ctx, image);
   return `<!doctype html>
 <html lang="fr">
 <head>
@@ -195,15 +195,18 @@ function page(ctx, { titre, description, image, chemin, contenu, courant, classe
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titreComplet)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${urlPage}">
+<link rel="canonical" href="${esc(urlPage)}">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="${esc(r.site.nom)}">
 <meta property="og:title" content="${esc(titre ? brut(titre) : titreComplet)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${urlPage}">
-<meta property="og:image" content="${img}">
+<meta property="og:url" content="${esc(urlPage)}">
+<meta property="og:image" content="${esc(img)}">
+${imageAlt ? `<meta property="og:image:alt" content="${esc(imageAlt)}">` : ""}
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${esc(img)}">
+${imageAlt ? `<meta name="twitter:image:alt" content="${esc(imageAlt)}">` : ""}
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -236,11 +239,6 @@ ${
 // qui les enregistre dans content/accueil.json. Un champ laissé vide reprend ces valeurs.
 const ACCUEIL_DEFAUT = {
   ordre: ["newsletter", "a_lire", "livre", "videos", "opus", "partenaires", "final"],
-  breves: {
-    titre: "Les brèves",
-    encart_titre: "Ne ratez plus aucune brève.",
-    encart_texte: "L'actu du milieu classique, résumée dans votre boîte mail.",
-  },
   newsletter: {
     titre: "L'actu du classique, sans le vernis, dans votre boîte mail.",
     atouts: [
@@ -300,14 +298,14 @@ function fusion(defaut, valeur) {
 // Remplace {abonnes}, {vues} et {jeunes} par les chiffres des réglages.
 function jetons(ctx, texte = "") {
   const s = ctx.reglages.stats;
-  return String(texte).replace(/\{(abonnes|vues|jeunes|date)\}/g, (m, cle) => s[cle] || "");
+  return String(texte).replace(/\{(abonnes|facebook|youtube|vues|jeunes|date|periode_vues)\}/g, (m, cle) => s[cle] || "");
 }
 const texteRiche = (ctx, texte) => enLigne(jetons(ctx, texte));
 const titreClair = (ctx, texte) => surligne(jetons(ctx, texte));
 const titreJaune = (ctx, texte) => esc(jetons(ctx, texte)).replace(/==(.+?)==/g, '<mark class="surligne surligne--noir">$1</mark>');
 const titreSombre = (ctx, texte) => esc(jetons(ctx, texte)).replace(/==(.+?)==/g, '<span class="jaune">$1</span>');
 
-function pageAccueil(ctx, { articles, breves, videos }) {
+function pageAccueil(ctx, { articles, videos }) {
   const r = ctx.reglages;
   const t = fusion(ACCUEIL_DEFAUT, ctx.accueil || {});
   const une = articles.find((a) => a.une) || articles[0];
@@ -317,19 +315,18 @@ function pageAccueil(ctx, { articles, breves, videos }) {
     ? `<section class="une">
   <div class="conteneur une__grille">
     <article class="une__article">
-      <a href="${urlArticle(une)}" class="une__image-lien">${visuel(une, "une__image")}</a>
+      <a href="${urlArticle(une)}" class="une__image-lien" aria-label="${esc(brut(une.title))}">${visuel(une, "une__image", true)}</a>
       <span class="tag">${esc(une.type)}</span>
       <h1 class="une__titre"><a href="${urlArticle(une)}">${surligne(une.title)}</a></h1>
       ${une.chapo ? `<p class="une__chapo">${esc(une.chapo)}</p>` : ""}
       <a class="btn btn--contour" href="${urlArticle(une)}">Lire l'article</a>
     </article>
-    <aside class="une__breves" aria-labelledby="titre-breves">
-      <div class="filet-titre">
-        <h2 id="titre-breves" class="titre-petit">${esc(t.breves.titre)}</h2>
-        <a href="/breves/">Toutes les brèves</a>
-      </div>
-      ${breves.length ? listeBreves(breves.slice(0, 5)) : '<p class="vide">Les premières brèves arrivent très vite.</p>'}
-      ${encartSombre(ctx, "email-breves", esc(t.breves.encart_titre), texteRiche(ctx, t.breves.encart_texte))}
+    <aside class="une__soutien" id="soutenir">
+      <span class="tag">Média indépendant</span>
+      <h2 class="titre-section">Soutenez le média que vous voulez voir grandir.</h2>
+      <p>En soutenant Révisons Nos Classiques, vous financez des enquêtes, des dossiers, des vidéos et un podcast.</p>
+      <a class="btn btn--noir" href="https://fr.tipeee.com/revisonsnosclassiques" target="_blank" rel="noopener">Soutenir RNC sur Tipeee ↗</a>
+      <p class="note">Chaque contribution compte.</p>
     </aside>
   </div>
 </section>`
@@ -345,7 +342,6 @@ function pageAccueil(ctx, { articles, breves, videos }) {
       ${t.newsletter.preuve ? `<p class="preuve">${texteRiche(ctx, t.newsletter.preuve)}</p>` : ""}
     </div>
     <div class="carte-form">
-      ${blocCadeau(ctx)}
       ${formNewsletter(ctx, { id: "email-bande", variante: "clair", bouton: esc(t.newsletter.bouton), colonne: true })}
     </div>
   </div>
@@ -404,7 +400,7 @@ function pageAccueil(ctx, { articles, breves, videos }) {
       <p class="opus__texte">${texteRiche(ctx, t.opus.texte)}</p>
       ${r.opus.lien ? `<a class="btn btn--noir" href="${esc(r.opus.lien)}" target="_blank" rel="noopener">Jouer à Opus</a>` : ""}
     </div>
-    <div class="opus__visuel" aria-hidden="true"><span>Opus</span></div>
+    <div class="opus__visuel"><img src="/images/logo-opus.svg" alt="Opus, le jeu" width="480" height="270" loading="lazy"></div>
   </div>
 </section>`;
 
@@ -428,7 +424,7 @@ function pageAccueil(ctx, { articles, breves, videos }) {
 </section>`;
 
   const contenu = [blocUne, ...t.ordre.filter((id) => blocs[id]).map((id) => blocs[id]())].join("\n");
-  const jsonld = JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: r.site.nom, url: ctx.url + "/" });
+  const jsonld = jsonLD({ "@context": "https://schema.org", "@type": "WebSite", name: r.site.nom, url: ctx.url + "/" });
 
   return page(ctx, { chemin: "/", courant: "une", identite: true, jsonld, contenu });
 }
@@ -449,10 +445,11 @@ function blocEcouter(lien) {
 }
 
 function partage(ctx, a, classe = "") {
-  const url = encodeURIComponent(ctx.url + urlArticle(a));
+  const adresse = urlAbsolue(ctx, urlArticle(a));
+  const url = encodeURIComponent(adresse);
   const texte = encodeURIComponent(brut(a.title) + " ");
   return `<div class="partage ${classe}">
-  <button type="button" class="btn-petit" data-copier="${ctx.url + urlArticle(a)}">Copier le lien</button>
+  <button type="button" class="btn-petit" data-copier="${esc(adresse)}">Copier le lien</button>
   <a class="btn-petit" href="https://wa.me/?text=${texte}${url}" target="_blank" rel="noopener">WhatsApp</a>
   <a class="btn-petit" href="https://www.facebook.com/sharer/sharer.php?u=${url}" target="_blank" rel="noopener">Facebook</a>
 </div>`;
@@ -465,7 +462,7 @@ function popup(ctx) {
     <button type="button" class="popup__fermer" aria-label="Fermer" data-fermer>${icone("fermer")}</button>
     <h2 id="popup-titre" class="popup__titre">Vous avez aimé cette histoire ?</h2>
     <p>Recevez les prochaines par email : les coulisses, les polémiques et les anecdotes que personne ne vous raconte.</p>
-    <p class="popup__cadeau"><strong>En cadeau :</strong> le guide « ${esc(ctx.reglages.newsletter.cadeau)} »</p>
+
     ${formNewsletter(ctx, { id: "email-popup", variante: "jaune", bouton: "Recevoir la newsletter", note: false, colonne: true })}
     <button type="button" class="popup__non" data-fermer>Non merci</button>
   </div>
@@ -481,11 +478,18 @@ function pageArticle(ctx, a, { articles }) {
   const corps = markdown(a.body || "").split("\n");
   const debut = corps.slice(0, 2).join("\n");
   const suite = corps.slice(2).join("\n");
-  const autres = articles.filter((x) => x !== a).slice(0, 3);
+  const candidats = articles.filter((x) => x !== a);
+  const liens = Array.isArray(a.articles_lies) ? a.articles_lies : [];
+  const choisis = liens.map((slug) => candidats.find((x) => x.slug === slug)).filter(Boolean);
+  const autres = [...new Set([
+    ...choisis,
+    ...candidats.filter((x) => x.type === a.type),
+    ...candidats.filter((x) => x.type !== a.type),
+  ])].slice(0, 3);
 
   const encadre = `<div class="encadre-nl" id="encadre-newsletter">
   <p class="encadre-nl__titre">Vous aimez cette histoire ?</p>
-  <p>Recevez les prochaines par email, avec en cadeau le guide « ${esc(ctx.reglages.newsletter.cadeau)} ».</p>
+  <p>Recevez nos prochains articles et le meilleur de l’actualité du classique par email.</p>
   ${formNewsletter(ctx, { id: "email-article", variante: "jaune", note: false })}
 </div>`;
 
@@ -508,7 +512,7 @@ function pageArticle(ctx, a, { articles }) {
   </header>
   <div class="conteneur article__grille">
     <div class="article__principal">
-      ${a.image ? `<figure class="article__image"><img src="${esc(a.image)}" alt=""></figure>${a.credit ? `<p class="article__credit">${esc(a.credit)}</p>` : ""}` : ""}
+      ${a.image ? `<figure class="article__image"><img src="${esc(a.image)}" alt="${esc(a.image_alt || "")}" data-image-repli fetchpriority="high"></figure>${a.credit ? `<p class="article__credit">${esc(a.credit)}</p>` : ""}` : ""}
       <div class="prose">${debut}</div>
       ${encadre}
       ${suite ? `<div class="prose">${suite}</div>` : ""}
@@ -517,7 +521,7 @@ function pageArticle(ctx, a, { articles }) {
       <div class="article__partage-fin"><p>Partagez cette histoire</p>${partage(ctx, a)}</div>
     </div>
     <aside class="article__cote">
-      ${encartSombre(ctx, "email-cote", "L'actu du classique, sans le vernis.", "Dans votre boîte mail, avec un guide offert à l'inscription.")}
+      ${encartSombre(ctx, "email-cote", "L'actu du classique, sans le vernis.", "Recevez nos prochains articles directement dans votre boîte mail.")}
       ${
         autres.length
           ? `<div><div class="filet-titre"><h2 class="titre-petit">À lire ensuite</h2></div><ol class="plus-lus">${autres
@@ -537,21 +541,23 @@ ${
 }
 ${popup(ctx)}`;
 
-  const jsonld = JSON.stringify({
+  const jsonld = jsonLD({
     "@context": "https://schema.org",
     "@type": "Article",
     headline: brut(a.title),
     description: a.chapo || "",
     datePublished: a.date,
-    image: ctx.url + (a.image || "/images/og-defaut.jpg"),
+    image: imageAbsolue(ctx, a.image),
+    mainEntityOfPage: { "@type": "WebPage", "@id": urlAbsolue(ctx, urlArticle(a)) },
     author: { "@type": "Organization", name: "Révisons Nos Classiques" },
-    publisher: { "@type": "Organization", name: "Révisons Nos Classiques" },
+    publisher: { "@type": "Organization", name: "Révisons Nos Classiques", logo: { "@type": "ImageObject", url: urlAbsolue(ctx, "/images/logo-rnc.png") } },
   });
 
   return page(ctx, {
     titre: a.title,
     description: a.chapo,
     image: a.image,
+    imageAlt: a.image_alt,
     chemin: urlArticle(a),
     courant: r.id,
     type: "article",
@@ -578,36 +584,10 @@ ${bandeNewsletterCompacte(ctx)}`;
 function bandeNewsletterCompacte(ctx) {
   return `<section class="bande-nl dechire">
   <div class="conteneur bande-nl__grille">
-    <div><h2 class="titre-section">L'actu du classique, sans le vernis, dans votre boîte mail.</h2>${blocCadeau(ctx)}</div>
+    <div><h2 class="titre-section">L'actu du classique, sans le vernis, dans votre boîte mail.</h2></div>
     <div class="carte-form">${formNewsletter(ctx, { id: "email-compact", variante: "clair", bouton: "Recevoir la newsletter", colonne: true })}</div>
   </div>
 </section>`;
-}
-
-function pageBreves(ctx, breves) {
-  const contenu = `<section class="section">
-  <div class="conteneur conteneur--etroit">
-    <h1 class="titre-page">Les brèves</h1>
-    <p class="intro">L'actualité du milieu classique, résumée et commentée.</p>
-    ${
-      breves.length
-        ? `<ol class="breves breves--page">${breves
-            .map(
-              (b) => `<li class="breves__item">
-  <span class="breves__date">${dateFr(b.date)}</span>
-  <div>
-    <h2 class="breves__titre">${b.lien ? `<a href="${esc(b.lien)}">${esc(b.title)}</a>` : esc(b.title)}</h2>
-    ${b.texte ? `<p class="breves__texte">${esc(b.texte)}</p>` : ""}
-  </div>
-</li>`
-            )
-            .join("")}</ol>`
-        : '<p class="vide">Les premières brèves arrivent très vite.</p>'
-    }
-  </div>
-</section>
-${bandeNewsletterCompacte(ctx)}`;
-  return page(ctx, { titre: "Les brèves", description: "L'actualité du milieu classique, résumée et commentée.", chemin: "/breves/", courant: "breves", contenu });
 }
 
 // ---------- Partenariats ----------
@@ -616,7 +596,7 @@ ${bandeNewsletterCompacte(ctx)}`;
 // (Pages du site > Page Partenariats), qui les enregistre dans content/partenariats.json.
 const PARTENARIATS_DEFAUT = {
   hero: {
-    titre: "Faites découvrir votre saison ==à ceux qui n'écoutent pas encore de classique.==",
+    titre: "Faites découvrir votre projet à ceux qui n’écoutent pas encore de classique.",
     texte:
       "Révisons Nos Classiques raconte la musique classique avec impertinence, chaque jour, à {abonnes} abonnés sur Instagram. Festivals, orchestres, labels, salles de concert : inventons ensemble la façon d'en parler.",
     bouton: "Demander le kit média",
@@ -624,14 +604,14 @@ const PARTENARIATS_DEFAUT = {
   chiffres: {
     liste: [
       { valeur: "{abonnes}", legende: "abonnés sur Instagram" },
-      { valeur: "{vues}", legende: "vues sur le dernier mois" },
-      { valeur: "{jeunes}", legende: "d'abonnés de moins de 35 ans" },
-      { valeur: "1 livre", legende: "publié chez De Boeck Supérieur" },
+      { valeur: "{facebook}", legende: "abonnés sur Facebook" },
+      { valeur: "{youtube}", legende: "abonnés sur YouTube" },
+      { valeur: "{vues}", legende: "vues cumulées Instagram et Facebook" },
     ],
-    note: "Chiffres Instagram de {date}.",
+    note: "Abonnés au {date} ; vues Instagram et Facebook {periode_vues}.",
   },
   references: {
-    titre: "Ils nous ont fait confiance",
+    titre: "Ils nous font confiance",
     liste: [],
   },
   pourquoi: {
@@ -669,13 +649,13 @@ function pagePartenariats(ctx) {
   const references = ((ctx.partenariats && ctx.partenariats.references && ctx.partenariats.references.liste) || []).filter((x) => x && x.nom);
 
   const blocReferences = references.length
-    ? `<section class="section section--serre">
+    ? `<section class="section section--serre references-sombre" aria-labelledby="titre-references">
   <div class="conteneur">
-    <div class="filet-titre"><h2 class="titre-petit">${esc(t.references.titre)}</h2></div>
+    <div class="filet-titre"><h2 id="titre-references" class="titre-petit">${esc(t.references.titre)}</h2></div>
     <ul class="references">${references
       .map((x) => {
         const nom = x.logo ? `<img src="${esc(x.logo)}" alt="${esc(x.nom)}" loading="lazy">` : `<span class="references__nom">${esc(x.nom)}</span>`;
-        return `<li>${x.lien ? `<a href="${esc(x.lien)}" target="_blank" rel="noopener">${nom}</a>` : nom}${x.description ? `<p>${texteRiche(ctx, x.description)}</p>` : ""}</li>`;
+        return `<li${x.logo ? ' class="references__avec-logo"' : ""}>${x.lien ? `<a href="${esc(x.lien)}" target="_blank" rel="noopener">${nom}</a>` : nom}${x.description ? `<p>${texteRiche(ctx, x.description)}</p>` : ""}</li>`;
       })
       .join("")}</ul>
   </div>
@@ -692,10 +672,6 @@ function pagePartenariats(ctx) {
         <a class="btn btn--jaune" href="#contact">${esc(t.hero.bouton)}</a>
         ${r.site.email ? `<a class="btn btn--contour-blanc" href="mailto:${esc(r.site.email)}">Écrire directement</a>` : ""}
       </div>
-    </div>
-    <div class="collage" aria-hidden="true">
-      <img class="collage__a" src="/images/breve-limoges.webp" alt="">
-      <img class="collage__b" src="/images/anecdote-philidor.webp" alt="">
     </div>
   </div>
 </section>
@@ -756,7 +732,7 @@ ${blocReferences}
 </section>`;
   return page(ctx, {
     titre: "Partenariats",
-    description: `Festivals, orchestres, labels : faites découvrir votre saison aux ${r.stats.abonnes} abonnés de Révisons Nos Classiques.`,
+    description: `Festivals, orchestres, labels : faites découvrir votre projet aux ${r.stats.abonnes} abonnés de Révisons Nos Classiques.`,
     chemin: "/partenariats/",
     courant: "partenariats",
     contenu,
@@ -780,12 +756,12 @@ function pageMerci(ctx) {
   const r = ctx.reglages;
   const contenu = `<section class="section">
   <div class="conteneur conteneur--etroit">
-    <h1 class="titre-page">Plus qu'une étape : <mark class="surligne">confirmez votre adresse.</mark></h1>
+    <h1 class="titre-page">Plus qu'une étape : confirmez votre adresse.</h1>
     <p class="intro">Nous venons de vous envoyer un email. Votre inscription n'est validée qu'une fois le lien cliqué.</p>
     <ol class="etapes">
       <li><span>1</span>Ouvrez l'email de Révisons Nos Classiques.</li>
-      <li><span>2</span>Cliquez sur « Confirmer mon inscription ».</li>
-      <li><span>3</span>Recevez aussitôt votre guide « ${esc(r.newsletter.cadeau)} ».</li>
+      <li><span>2</span>Cliquez sur « Je confirme mon inscription ».</li>
+      <li><span>3</span>Vous recevrez ensuite les prochains numéros de la newsletter.</li>
     </ol>
     <p class="astuce">Rien reçu d'ici quelques minutes ? Regardez dans vos spams ou dans l'onglet Promotions, puis ajoutez notre adresse à vos contacts.</p>
   </div>
@@ -826,4 +802,4 @@ ${bandeNewsletterCompacte(ctx)}`;
   return page(ctx, { titre: "Page introuvable", chemin: "/404.html", contenu });
 }
 
-module.exports = { pageAccueil, pageArticle, pageRubrique, pageBreves, pagePartenariats, pageTexte, pageMerci, pagePartenariatMerci, page404, RUBRIQUES, MAGAZINE, ACCUEIL_DEFAUT, PARTENARIATS_DEFAUT, urlArticle };
+module.exports = { page, formNewsletter, pageAccueil, pageArticle, pageRubrique, pagePartenariats, pageTexte, pageMerci, pagePartenariatMerci, page404, RUBRIQUES, MAGAZINE, ACCUEIL_DEFAUT, PARTENARIATS_DEFAUT, urlArticle };

@@ -22,37 +22,26 @@ collections:
           - label: "Ordre des blocs"
             name: ordre
             widget: list
-            hint: "Faites glisser pour changer l'ordre, supprimez un bloc pour le masquer. L'article à la une et les brèves restent toujours en haut."
+            hint: "Faites glisser pour changer l'ordre, supprimez un bloc pour le masquer. L’article à la une et l’encart de soutien restent toujours en haut."
             field:
               label: Bloc
               name: bloc
               widget: select
               options:
                 - { label: "Bande newsletter jaune", value: newsletter }
-                - { label: "À lire aussi et podcast", value: a_lire }
-                - { label: "Le livre", value: livre }
-                - { label: "Vidéos", value: videos }
-                - { label: "Opus", value: opus }
+                - { label: "À lire maintenant", value: a_lire }
+                - { label: "Podcast", value: podcast }
+                - { label: "Tout l’univers RNC", value: univers }
                 - { label: "Bandeau partenaires", value: partenaires }
-                - { label: "Inscription finale", value: final }
-          - label: "Colonne des brèves"
-            name: breves
-            widget: object
-            collapsed: true
-            fields:
-              - { label: Titre, name: titre, widget: string, required: false }
-              - { label: "Titre de l'encadré d'inscription", name: encart_titre, widget: string, required: false }
-              - { label: "Texte de l'encadré d'inscription", name: encart_texte, widget: text, required: false }
           - label: "Bande newsletter jaune"
             name: newsletter
             widget: object
             collapsed: true
             fields:
               - { label: Titre, name: titre, widget: string, required: false }
-              - { label: "Arguments (une ligne par argument)", name: atouts, widget: list, field: { label: Argument, name: atout, widget: string }, required: false }
-              - { label: "Phrase sous les arguments", name: preuve, widget: string, required: false, hint: "**texte** met en gras." }
+              - { label: Texte, name: texte, widget: text, required: false }
               - { label: "Texte du bouton", name: bouton, widget: string, required: false }
-          - label: "À lire aussi"
+          - label: "À lire maintenant"
             name: a_lire
             widget: object
             collapsed: true
@@ -66,14 +55,14 @@ collections:
               - { label: "Titre avant la sortie", name: titre, widget: string, required: false }
               - { label: "Titre une fois le podcast en ligne", name: titre_en_ligne, widget: string, required: false }
               - { label: Texte, name: texte, widget: text, required: false }
+              - { label: "Épisode mis en avant", name: episode, widget: string, required: false }
           - label: "Le livre"
             name: livre
             widget: object
             collapsed: true
             fields:
               - { label: Titre, name: titre, widget: string, required: false }
-              - { label: "Texte de présentation", name: texte, widget: text, required: false }
-              - { label: "Informations (éditeur, pages)", name: infos, widget: string, required: false, hint: "Le prix des réglages s'ajoute automatiquement." }
+              - { label: "Informations (éditeur, pages)", name: infos, widget: string, required: false }
               - { label: "Texte du bouton", name: bouton, widget: string, required: false }
           - label: "Vidéos"
             name: videos
@@ -82,7 +71,6 @@ collections:
             fields:
               - { label: Titre, name: titre, widget: string, required: false }
               - { label: Texte, name: texte, widget: text, required: false }
-              - { label: "Message quand il n'y a pas encore de vidéo", name: vide, widget: text, required: false }
           - label: "Opus"
             name: opus
             widget: object
@@ -98,18 +86,18 @@ collections:
               - { label: Titre, name: titre, widget: string, required: false }
               - { label: Texte, name: texte, widget: text, required: false }
               - { label: "Texte du bouton", name: bouton, widget: string, required: false }
-          - label: "Inscription finale"
-            name: final
+          - label: "Encart de soutien"
+            name: soutien
             widget: object
             collapsed: true
             fields:
-              - { label: Titre, name: titre, widget: string, required: false, hint: "Le passage entouré de == s'affiche en jaune." }
-              - { label: Texte, name: texte, widget: string, required: false }
-              - { label: "Texte du bouton", name: bouton, widget: string, required: false }
+              - { label: Titre, name: titre, widget: string, required: false }
+              - { label: Texte, name: texte, widget: text, required: false }
+              - { label: Lien Tipeee, name: lien, widget: string, required: false }
       - label: "Page Partenariats"
         name: partenariats
         file: content/partenariats.json
-        description: "Dans les titres, entourez un passage de == pour le mettre en valeur. {abonnes}, {vues}, {jeunes} et {date} sont remplacés par les chiffres des réglages. Un champ laissé vide reprend le texte d'origine."
+        description: "Dans les titres, entourez un passage de == pour le mettre en valeur. {abonnes}, {facebook}, {youtube}, {vues}, {jeunes}, {date} et {periode_vues} sont remplacés par les chiffres des réglages. Un champ laissé vide reprend le texte d'origine."
         fields:
           - label: "En-tête"
             name: hero
@@ -206,7 +194,7 @@ collections:
       - label: Rubrique
         name: type
         widget: select
-        hint: "« Critique » correspond à la rubrique Critiques de disques."
+        hint: "« Critique » couvre les disques, concerts et autres projets."
         options: ["Actu", "Billet d'humeur", "Anecdote", "Portrait", "Critique"]
       - label: Date de publication
         name: date
@@ -225,10 +213,20 @@ collections:
         name: image
         widget: image
         required: false
+      - label: "Texte alternatif de l’image"
+        name: image_alt
+        widget: string
+        required: false
+        hint: "Décrivez brièvement ce que montre l’image, pour les lecteurs d’écran. Laissez vide uniquement si elle est décorative."
       - label: "Crédit de l'image"
         name: credit
         widget: string
         required: false
+      - label: "Articles liés (facultatif)"
+        name: articles_lies
+        widget: list
+        required: false
+        hint: "Pour lier un article précis, indiquez son identifiant (la partie de son adresse après /articles/)."
       - label: "À écouter"
         name: ecouter
         widget: string
@@ -244,23 +242,6 @@ collections:
         widget: boolean
         default: false
         required: false
-
-  - name: breves
-    label: Brèves
-    label_singular: Brève
-    description: "L'actualité du milieu classique. Les cinq plus récentes apparaissent sur l'accueil."
-    folder: content/breves
-    create: true
-    format: json
-    extension: json
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    summary: "{{title}}"
-    sortable_fields: [date, title]
-    fields:
-      - { label: Titre, name: title, widget: string }
-      - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DDTHH:mm" }
-      - { label: "Texte (facultatif)", name: texte, widget: text, required: false }
-      - { label: "Lien (facultatif)", name: lien, widget: string, required: false }
 
   - name: videos
     label: Vidéos
@@ -303,13 +284,16 @@ collections:
             widget: object
             fields:
               - { label: "Adresse du formulaire Brevo (action)", name: action, widget: string, required: false, hint: "Dans Brevo : Formulaires > votre formulaire > Partager > code HTML, recopier l'adresse qui suit action=." }
-              - { label: "Titre du guide offert", name: cadeau, widget: string }
+
           - label: Chiffres
             name: stats
             widget: object
             fields:
               - { label: "Abonnés Instagram", name: abonnes, widget: string }
-              - { label: "Vues sur le dernier mois", name: vues, widget: string }
+              - { label: "Abonnés Facebook", name: facebook, widget: string, required: false }
+              - { label: "Abonnés YouTube", name: youtube, widget: string, required: false }
+              - { label: "Vues cumulées Instagram et Facebook", name: vues, widget: string }
+              - { label: "Période des vues", name: periode_vues, widget: string, required: false }
               - { label: "Part des moins de 35 ans", name: jeunes, widget: string }
               - { label: "Date des chiffres", name: date, widget: string }
           - label: Réseaux
@@ -318,6 +302,7 @@ collections:
             fields:
               - { label: Instagram, name: instagram, widget: string, required: false }
               - { label: Facebook, name: facebook, widget: string, required: false }
+              - { label: LinkedIn, name: linkedin, widget: string, required: false }
               - { label: "Spotify (lien du compte ou des playlists)", name: spotify, widget: string, required: false, hint: "Dès que ce champ est rempli, l'onglet « Playlists » apparaît dans le menu." }
           - label: Livre
             name: livre

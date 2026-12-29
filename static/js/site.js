@@ -7,6 +7,19 @@
     ecrire: function (cle, valeur) { try { window.localStorage.setItem(cle, valeur); } catch (e) {} },
   };
 
+  // L’image de secours s’affiche seulement lorsqu’une source éditoriale n’est plus disponible.
+  document.querySelectorAll("img[data-image-repli]").forEach(function (img) {
+    var repli = function () {
+      if (img.dataset.repliActif) return;
+      img.dataset.repliActif = "1";
+      img.alt = "Visuel non disponible — Révisons Nos Classiques";
+      img.src = "/images/og-defaut.jpg";
+      img.classList.add("image-repli");
+    };
+    img.addEventListener("error", repli);
+    if (img.complete && img.naturalWidth === 0) repli();
+  });
+
   // Boutons « Copier le lien ».
   document.querySelectorAll("[data-copier]").forEach(function (bouton) {
     bouton.addEventListener("click", function () {
