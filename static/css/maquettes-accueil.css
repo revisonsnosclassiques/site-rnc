@@ -56,9 +56,9 @@
 .mock-podcast-wave i:nth-child(2),.mock-podcast-wave i:nth-child(6) { height:60%; }
 .mock-podcast-wave i:nth-child(3),.mock-podcast-wave i:nth-child(5) { height:80%; }
 .mock-podcast-wave i:nth-child(4) { height:100%; }
-.mock-podcast-cover .mock-podcast-kicker { font:900 11px/1.1 var(--f-ui); letter-spacing:.06em; }
+.mock-podcast-cover .mock-podcast-kicker { font:900 11px/1.1 var(--f-texte); letter-spacing:.06em; }
 .mock-podcast-cover .mock-podcast-cover-title { font:700 clamp(28px,3vw,46px)/1.07 var(--f-titre); letter-spacing:-.02em; }
-.mock-podcast-cover .mock-podcast-cover-bottom { display:flex; justify-content:space-between; border-top:1px solid var(--encre); padding-top:9px; font:900 10px/1.2 var(--f-ui); }
+.mock-podcast-cover .mock-podcast-cover-bottom { display:flex; justify-content:space-between; border-top:1px solid var(--encre); padding-top:9px; font:900 10px/1.2 var(--f-texte); }
 .mock-podcast-cover-bottom span { font:inherit; }
 .mock-podcast--compact .mock-podcast-cover { display:flex; flex-direction:column; gap:9px; aspect-ratio:auto; padding:14px; }
 .mock-podcast--compact .mock-podcast-cover .mock-podcast-cover-title { font-size:29px; }
