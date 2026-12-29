@@ -648,9 +648,9 @@ function pagePartenariats(ctx) {
   const references = ((ctx.partenariats && ctx.partenariats.references && ctx.partenariats.references.liste) || []).filter((x) => x && x.nom);
 
   const blocReferences = references.length
-    ? `<section class="section section--serre">
+    ? `<section class="section section--serre references-sombre" aria-labelledby="titre-references">
   <div class="conteneur">
-    <div class="filet-titre"><h2 class="titre-petit">${esc(t.references.titre)}</h2></div>
+    <div class="filet-titre"><h2 id="titre-references" class="titre-petit">${esc(t.references.titre)}</h2></div>
     <ul class="references">${references
       .map((x) => {
         const nom = x.logo ? `<img src="${esc(x.logo)}" alt="${esc(x.nom)}" loading="lazy">` : `<span class="references__nom">${esc(x.nom)}</span>`;
