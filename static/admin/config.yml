@@ -306,6 +306,7 @@ collections:
             fields:
               - { label: Instagram, name: instagram, widget: string, required: false }
               - { label: Facebook, name: facebook, widget: string, required: false }
+              - { label: LinkedIn, name: linkedin, widget: string, required: false }
               - { label: "Spotify (lien du compte ou des playlists)", name: spotify, widget: string, required: false, hint: "Dès que ce champ est rempli, l'onglet « Playlists » apparaît dans le menu." }
           - label: Livre
             name: livre

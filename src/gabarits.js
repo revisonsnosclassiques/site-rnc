@@ -96,6 +96,7 @@ function pied(ctx) {
   const suivre = [
     r.reseaux.instagram && `<a href="${esc(r.reseaux.instagram)}" target="_blank" rel="noopener">Instagram</a>`,
     r.reseaux.facebook && `<a href="${esc(r.reseaux.facebook)}" target="_blank" rel="noopener">Facebook</a>`,
+    r.reseaux.linkedin && `<a href="${esc(r.reseaux.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`,
     r.reseaux.spotify && `<a href="${esc(r.reseaux.spotify)}" target="_blank" rel="noopener">Playlists Spotify</a>`,
     (r.playlists || {}).lien && `<a href="${esc(r.playlists.lien)}" target="_blank" rel="noopener">Playlists Spotify</a>`,
   ]
