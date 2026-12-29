@@ -57,10 +57,8 @@ function navigation(ctx, courant) {
   const magazineActif = MAGAZINE.includes(courant) || courant === "magazine";
   const items = [
     `<li><button type="button" class="nav__bouton${magazineActif ? " est-actif" : ""}" aria-expanded="false" aria-controls="menu-magazine">Magazine ${icone("chevron")}</button></li>`,
-    `<li>${lien("/#videos", "Vidéos", "videos")}</li>`,
     `<li>${lien(r.podcast.lien || "/#podcast", "Podcast", "podcast", !!r.podcast.lien)}</li>`,
   ];
-  if (r.reseaux.spotify) items.push(`<li>${lien(r.reseaux.spotify, "Playlists", "playlists", true)}</li>`);
   items.push(`<li>${lien("/#livre", "Le livre", "livre")}</li>`);
   if (r.opus.lien) items.push(`<li>${lien(r.opus.lien, "Opus", "opus", true)}</li>`);
   items.push(`<li class="nav__droite">${lien("/partenariats/", "Partenariats", "partenariats")}</li>`);
