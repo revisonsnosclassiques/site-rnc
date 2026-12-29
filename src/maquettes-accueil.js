@@ -22,12 +22,25 @@ function barre(mode){
     <a href="/">Accueil actuel</a></div>
   </div>`;
 }
-function listeBreves(breves) {
+function listeBreves(breves, articles) {
+  function texteBreve(b) {
+    if (b.texte) return b.texte;
+    if (b.lien) {
+      try {
+        const chemin = decodeURIComponent(new URL(b.lien, "https://revisonsnosclassiques.org").pathname);
+        return articles.find(a => urlArticle(a) === chemin)?.chapo || "";
+      } catch {}
+    }
+    return "";
+  }
   return `<aside class="mock-breves"><div class="filet-titre"><h2 class="titre-petit">Les brèves</h2><a href="/breves/">Toutes</a></div>
-    <ol class="breves">${breves.slice(0,5).map(b=>`<li class="breves__item"><span class="breves__date">${esc(dateCourte(b.date))}</span><div>${b.lien ? `<a class="breves__titre" href="${esc(b.lien)}">${esc(b.title)}</a>` : `<p class="breves__titre">${esc(b.title)}</p>`}</div></li>`).join("")}</ol>
+    <ol class="breves mock-breves-list">${breves.slice(0,5).map(b=>`<li class="mock-breve"><details>
+      <summary><span class="breves__date">${esc(dateCourte(b.date))}</span><span class="breves__titre">${esc(b.title)}</span><span class="mock-breve-icon" aria-hidden="true"></span></summary>
+      <div class="mock-breve-detail">${texteBreve(b) ? `<p>${esc(texteBreve(b)).replace(/\n/g,"<br>")}</p>` : ""}${b.lien ? `<a href="${esc(b.lien)}">Lire l’article complet ↗</a>` : ""}</div>
+    </details></li>`).join("")}</ol>
     <a class="mock-more" href="/breves/">Toutes les brèves ↗</a></aside>`;
 }
-function une(a,breves,mode) {
+function une(a,breves,mode,articles) {
   if(!a)return "";
   return `<section class="mock-section mock-une" id="a-la-une"><div class="conteneur">
     ${mode === "communaute" ? '<div class="filet-titre mock-section-heading"><h2 class="titre-section">À la une</h2><a href="/magazine/">Tout le magazine</a></div>' : '<div class="mock-rubrique"><span class="mock-kicker"><span class="mock-dot"></span> À LA UNE</span><span class="mock-date">MUSIQUE · CULTURE · SOCIÉTÉ</span></div>'}
@@ -38,7 +51,7 @@ function une(a,breves,mode) {
         ${a.chapo ? `<p class="mock-lead-chapo">${esc(a.chapo)}</p>` : ''}
         ${lien(urlArticle(a),"Lire l’article ↗","btn btn--contour")}
       </article>
-      ${listeBreves(breves)}
+      ${listeBreves(breves,articles)}
     </div>
   </div></section>`;
 }
@@ -46,7 +59,6 @@ function articlesBloc(articles) {
   return `<section class="mock-section mock-recent"><div class="conteneur">
     <div class="filet-titre mock-section-heading"><h2 class="titre-section">À lire maintenant</h2><a href="/magazine/">Tout le magazine ↗</a></div>
     <div class="mock-cards">${articles.slice(0,3).map(articleCard).join("")}</div>
-    <div class="mock-rubriques">${Object.values(RUBRIQUES).map(r=>`<a href="${r.chemin}">${esc(r.titre)} <span aria-hidden="true">↗</span></a>`).join("")}</div>
   </div></section>`;
 }
 function podcast(ctx,compact=false) {
@@ -103,8 +115,8 @@ function pageMaquette(ctx, { articles, breves },mode) {
   const lead=articles.find(a=>a.une)||articles[0];
   const recent=articles.filter(a=>a!==lead);
   const corps= mode === "magazine"
-    ? une(lead,breves,mode)+articlesBloc(recent)+podcast(ctx)+newsletter()+soutien()+univers(ctx)
-    : manifeste(ctx)+une(lead,breves,mode)+newsletter()+articlesBloc(recent)+soutien()+univers(ctx);
+    ? une(lead,breves,mode,articles)+articlesBloc(recent)+podcast(ctx)+newsletter()+soutien()+univers(ctx)
+    : manifeste(ctx)+une(lead,breves,mode,articles)+newsletter()+articlesBloc(recent)+soutien()+univers(ctx);
   return page(ctx,{
     titre: mode === "magazine" ? "Maquette A · Magazine" : "Maquette B · Communauté",courant:"une",
     chemin: "/maquettes/"+mode+"/", classe:"maquette-accueil maquette-"+mode,
