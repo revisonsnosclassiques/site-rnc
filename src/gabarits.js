@@ -297,7 +297,7 @@ function fusion(defaut, valeur) {
 // Remplace {abonnes}, {vues} et {jeunes} par les chiffres des réglages.
 function jetons(ctx, texte = "") {
   const s = ctx.reglages.stats;
-  return String(texte).replace(/\{(abonnes|vues|jeunes|date)\}/g, (m, cle) => s[cle] || "");
+  return String(texte).replace(/\{(abonnes|facebook|youtube|vues|jeunes|date|periode_vues)\}/g, (m, cle) => s[cle] || "");
 }
 const texteRiche = (ctx, texte) => enLigne(jetons(ctx, texte));
 const titreClair = (ctx, texte) => surligne(jetons(ctx, texte));
@@ -603,11 +603,11 @@ const PARTENARIATS_DEFAUT = {
   chiffres: {
     liste: [
       { valeur: "{abonnes}", legende: "abonnés sur Instagram" },
-      { valeur: "{vues}", legende: "vues sur le dernier mois" },
-      { valeur: "{jeunes}", legende: "d'abonnés de moins de 35 ans" },
-      { valeur: "1 livre", legende: "publié chez De Boeck Supérieur" },
+      { valeur: "{facebook}", legende: "abonnés sur Facebook" },
+      { valeur: "{youtube}", legende: "abonnés sur YouTube" },
+      { valeur: "{vues}", legende: "vues cumulées Instagram et Facebook" },
     ],
-    note: "Chiffres Instagram de {date}.",
+    note: "Abonnés au {date} ; vues Instagram et Facebook {periode_vues}.",
   },
   references: {
     titre: "Ils nous ont fait confiance",
@@ -671,10 +671,6 @@ function pagePartenariats(ctx) {
         <a class="btn btn--jaune" href="#contact">${esc(t.hero.bouton)}</a>
         ${r.site.email ? `<a class="btn btn--contour-blanc" href="mailto:${esc(r.site.email)}">Écrire directement</a>` : ""}
       </div>
-    </div>
-    <div class="collage" aria-hidden="true">
-      <img class="collage__a" src="/images/breve-limoges.webp" alt="">
-      <img class="collage__b" src="/images/anecdote-philidor.webp" alt="">
     </div>
   </div>
 </section>
@@ -759,7 +755,7 @@ function pageMerci(ctx) {
   const r = ctx.reglages;
   const contenu = `<section class="section">
   <div class="conteneur conteneur--etroit">
-    <h1 class="titre-page">Plus qu'une étape : <mark class="surligne">confirmez votre adresse.</mark></h1>
+    <h1 class="titre-page">Plus qu'une étape : confirmez votre adresse.</h1>
     <p class="intro">Nous venons de vous envoyer un email. Votre inscription n'est validée qu'une fois le lien cliqué.</p>
     <ol class="etapes">
       <li><span>1</span>Ouvrez l'email de Révisons Nos Classiques.</li>

@@ -101,7 +101,7 @@ collections:
       - label: "Page Partenariats"
         name: partenariats
         file: content/partenariats.json
-        description: "Dans les titres, entourez un passage de == pour le mettre en valeur. {abonnes}, {vues}, {jeunes} et {date} sont remplacés par les chiffres des réglages. Un champ laissé vide reprend le texte d'origine."
+        description: "Dans les titres, entourez un passage de == pour le mettre en valeur. {abonnes}, {facebook}, {youtube}, {vues}, {jeunes}, {date} et {periode_vues} sont remplacés par les chiffres des réglages. Un champ laissé vide reprend le texte d'origine."
         fields:
           - label: "En-tête"
             name: hero
@@ -294,7 +294,10 @@ collections:
             widget: object
             fields:
               - { label: "Abonnés Instagram", name: abonnes, widget: string }
-              - { label: "Vues sur le dernier mois", name: vues, widget: string }
+              - { label: "Abonnés Facebook", name: facebook, widget: string, required: false }
+              - { label: "Abonnés YouTube", name: youtube, widget: string, required: false }
+              - { label: "Vues cumulées Instagram et Facebook", name: vues, widget: string }
+              - { label: "Période des vues", name: periode_vues, widget: string, required: false }
               - { label: "Part des moins de 35 ans", name: jeunes, widget: string }
               - { label: "Date des chiffres", name: date, widget: string }
           - label: Réseaux

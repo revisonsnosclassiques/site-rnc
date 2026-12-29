@@ -1,7 +1,7 @@
 {
   "hero": {
     "titre": "Faites découvrir votre saison à ceux qui n'écoutent pas encore de classique.",
-    "texte": "Révisons Nos Classiques raconte la musique classique avec impertinence, chaque jour, à {abonnes} abonnés sur Instagram. Artistes, festivals, orchestres, labels, salles de concert : inventons ensemble la façon d'en parler.",
+    "texte": "Révisons Nos Classiques raconte la musique classique avec impertinence, à une communauté de passionnés et de curieux. Artistes, festivals, orchestres, labels, salles de concert : inventons ensemble la façon d’en parler.",
     "bouton": "Demander le kit média"
   },
   "chiffres": {
@@ -11,19 +11,19 @@
         "legende": "abonnés sur Instagram"
       },
       {
+        "valeur": "{facebook}",
+        "legende": "abonnés sur Facebook"
+      },
+      {
+        "valeur": "{youtube}",
+        "legende": "abonnés sur YouTube"
+      },
+      {
         "valeur": "{vues}",
-        "legende": "vues sur le dernier mois"
-      },
-      {
-        "valeur": "{jeunes}",
-        "legende": "d'abonnés de moins de 35 ans"
-      },
-      {
-        "valeur": "1 livre",
-        "legende": "publié chez De Boeck Supérieur"
+        "legende": "vues cumulées Instagram et Facebook"
       }
     ],
-    "note": "Chiffres Instagram de {date}."
+    "note": "Abonnés au {date} ; vues Instagram et Facebook {periode_vues}."
   },
   "references": {
     "titre": "Ils nous ont fait confiance",
@@ -49,7 +49,7 @@
       },
       {
         "titre": "Un ton qui fait réagir",
-        "texte": "Billets d'humeur, portraits, anecdotes, brèves : chaque format est pensé pour être lu jusqu'au bout, commenté et partagé."
+        "texte": "Billets d’humeur, portraits, anecdotes et dossiers : chaque format est pensé pour être lu jusqu’au bout, commenté et partagé."
       },
       {
         "titre": "Une signature reconnue",
