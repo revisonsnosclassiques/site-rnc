@@ -16,6 +16,7 @@ const MAGAZINE = ["actu", "anecdotes", "portraits", "critiques", "billets"];
 
 const urlArticle = (a) => `/articles/${a.slug}/`;
 const rubrique = (a) => RUBRIQUES[a.type] || RUBRIQUES.Anecdote;
+const LIEN_SOUTIEN = "https://fr.tipeee.com/revisonsnosclassiques";
 
 // Les images éditoriales peuvent être hébergées sur le site ou sur un domaine tiers.
 function imageAbsolue(ctx, image) {
@@ -68,6 +69,7 @@ function navigation(ctx, courant) {
   return `<nav class="nav" aria-label="Rubriques">
   <div class="conteneur nav__cadre">
     <ul class="nav__liste">${items.join("")}</ul>
+    <div class="nav__soutien"><a class="btn btn--jaune" href="${LIEN_SOUTIEN}" target="_blank" rel="noopener">Soutenir RNC</a></div>
     <div class="nav__panneau" id="menu-magazine" hidden>
       <ul>${sousMenu}<li class="nav__tout">${lien("/magazine/", "Tout le magazine", "magazine")}</li></ul>
     </div>
@@ -240,7 +242,7 @@ ${
 const ACCUEIL_DEFAUT = {
   ordre: ["newsletter", "a_lire", "livre", "videos", "opus", "partenaires", "final"],
   newsletter: {
-    titre: "L'actu du classique, sans le vernis, dans votre boîte mail.",
+    titre: "L’actu du classique dans votre boîte mail.",
     atouts: [
       "Les coulisses des maisons d'opéra et des orchestres, décryptées.",
       "Des anecdotes à ressortir au prochain dîner.",
@@ -468,9 +470,19 @@ function popup(ctx) {
   </div>
 </div>
 <div class="barre-collante" id="barre-collante" hidden>
-  <p>L'actu du classique, sans le vernis, par email.</p>
+  <p>L’actu du classique dans votre boîte mail.</p>
   <a class="btn btn--jaune" href="#encadre-newsletter">Je m'inscris</a>
 </div>`;
+}
+
+function encartSoutienArticle() {
+  return `<aside class="article-soutien" aria-labelledby="titre-soutien-article">
+  <h2 class="article-soutien__titre" id="titre-soutien-article">L’indépendance a un prix.</h2>
+  <p>Révisons Nos Classiques est un média indépendant et engagé, accessible à tous. Des histoires, des enquêtes et une actualité musicale qui ne se résume pas aux communiqués de presse.</p>
+  <p>Si vous partagez cette vision de la musique classique, vous pouvez contribuer à faire vivre ce média.</p>
+  <a class="btn btn--noir" href="${LIEN_SOUTIEN}" target="_blank" rel="noopener">Soutenir Révisons Nos Classiques</a>
+  <p class="article-soutien__note">À partir de 1 € par mois.</p>
+</aside>`;
 }
 
 function pageArticle(ctx, a, { articles }) {
@@ -517,11 +529,12 @@ function pageArticle(ctx, a, { articles }) {
       ${encadre}
       ${suite ? `<div class="prose">${suite}</div>` : ""}
       ${blocEcouter(a.ecouter)}
+      ${encartSoutienArticle()}
       ${rappelLivre}
       <div class="article__partage-fin"><p>Partagez cette histoire</p>${partage(ctx, a)}</div>
     </div>
     <aside class="article__cote">
-      ${encartSombre(ctx, "email-cote", "L'actu du classique, sans le vernis.", "Recevez nos prochains articles directement dans votre boîte mail.")}
+      ${encartSombre(ctx, "email-cote", "L’actu du classique dans votre boîte mail.", "Recevez nos prochains articles directement dans votre boîte mail.")}
       ${
         autres.length
           ? `<div><div class="filet-titre"><h2 class="titre-petit">À lire ensuite</h2></div><ol class="plus-lus">${autres
@@ -584,7 +597,7 @@ ${bandeNewsletterCompacte(ctx)}`;
 function bandeNewsletterCompacte(ctx) {
   return `<section class="bande-nl dechire">
   <div class="conteneur bande-nl__grille">
-    <div><h2 class="titre-section">L'actu du classique, sans le vernis, dans votre boîte mail.</h2></div>
+    <div><h2 class="titre-section">L’actu du classique dans votre boîte mail.</h2></div>
     <div class="carte-form">${formNewsletter(ctx, { id: "email-compact", variante: "clair", bouton: "Recevoir la newsletter", colonne: true })}</div>
   </div>
 </section>`;

@@ -103,7 +103,11 @@ button, input, select, textarea { font: inherit; }
 .nav__liste::-webkit-scrollbar { display: none; }
 .nav__liste a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 15px; text-decoration: none; }
 .nav__liste a[aria-current="page"], .nav__bouton.est-actif { font-weight: 900; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
-.nav__cadre { position: relative; }
+.nav__cadre { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; }
+.nav__soutien { display: flex; align-items: center; padding: 0 var(--marge) 0 12px; border-top: 3px solid var(--encre); border-bottom: 1px solid var(--encre); }
+.nav__soutien .btn { min-height: 36px; padding: 5px 12px; font-size: 15px; white-space: nowrap; border-color: var(--encre); }
+.nav__soutien .btn:hover { background: var(--encre); color: var(--jaune); }
+.nav__soutien .btn:focus-visible { outline: 2px solid var(--encre); outline-offset: 3px; }
 .nav__bouton { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
 .nav__bouton svg { transition: transform 0.15s ease; }
 .nav__bouton[aria-expanded="true"] svg { transform: rotate(180deg); }
@@ -117,6 +121,8 @@ button, input, select, textarea { font: inherit; }
   .nav .conteneur { padding-right: var(--marge); }
   .nav__liste { gap: 26px; padding-right: 0; min-height: 52px; }
   .nav__droite { margin-left: auto; }
+  .nav__soutien { padding-right: 0; padding-left: 26px; }
+  .nav__soutien .btn { min-height: 40px; padding-inline: 16px; }
   .nav__panneau { right: auto; min-width: 240px; }
 }
 
@@ -346,6 +352,14 @@ a.breves__titre:hover { text-decoration: underline; }
 .rappel-livre__titre { font-family: var(--f-titre); font-weight: 700; font-size: 21px; line-height: 1.12; text-transform: uppercase; margin-bottom: 14px; }
 .rappel-livre .btn { min-height: 46px; font-size: 15px; padding: 0 16px; }
 @media (min-width: 900px) { .rappel-livre { padding: 28px; gap: 26px; } .rappel-livre img { width: 120px; } .rappel-livre__titre { font-size: 28px; } }
+/* Appel au soutien, commun à tous les articles : sans image ni script supplémentaire. */
+.article-soutien { max-width: 720px; margin-top: 36px; padding: clamp(24px, 4vw, 36px); border: 2px solid var(--encre); background: var(--jaune); color: var(--encre); }
+.article-soutien__titre { margin: 0 0 16px; font-family: var(--f-titre); font-weight: 700; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.16; text-transform: uppercase; }
+.article-soutien p { margin: 0 0 14px; font-family: var(--f-lecture); font-size: 20px; line-height: 1.45; }
+.article-soutien .btn { max-width: 100%; margin-top: 4px; white-space: normal; }
+.article-soutien .article-soutien__note { margin: 10px 0 0; font-family: var(--f-texte); font-size: 14px; font-weight: 700; }
+.article-soutien .btn:focus-visible { outline: 2px solid var(--encre); outline-offset: 4px; }
+
 .article__partage-fin { max-width: 720px; margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .article__partage-fin > p { font-weight: 900; }
 .plus-lus { margin: 6px 0 0; padding: 0; list-style: none; }

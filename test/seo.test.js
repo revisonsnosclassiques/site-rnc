@@ -75,3 +75,25 @@ test("accueil final sans maquettes, six articles et formulaires cohérents", () 
   assert.match(html, /method="POST" action="https:\/\/[^"]+sibforms\.com/);
   assert.ok(!read("merci/index.html").includes("10 scandales"));
 });
+
+
+test("le soutien apparaît une fois en fin de chaque article et le menu reste accessible partout", () => {
+  const cible = "https://fr.tipeee.com/revisonsnosclassiques";
+  const nav = html => {
+    assert.equal((html.match(/class="nav__soutien"/g) || []).length, 1);
+    assert.ok(html.includes('href="' + cible + '" target="_blank" rel="noopener">Soutenir RNC</a>'));
+  };
+  nav(read("index.html"));
+  nav(read("partenariats/index.html"));
+  for (const a of articles) {
+    const html = read("articles/" + a.slug + "/index.html");
+    nav(html);
+    assert.equal((html.match(/class="article-soutien"/g) || []).length, 1, a.slug);
+    assert.ok(html.indexOf('class="article-soutien"') > html.lastIndexOf('class="prose"'), a.slug);
+    assert.ok(html.indexOf('class="article-soutien"') < html.indexOf('class="article__partage-fin"'), a.slug);
+    assert.ok(html.includes('href="' + cible + '" target="_blank" rel="noopener">Soutenir Révisons Nos Classiques</a>'));
+    assert.ok(html.includes("À partir de 1 € par mois."));
+    assert.match(html, /id="email-article" type="email" name="EMAIL"/);
+  }
+  assert.ok(!read("index.html").includes('class="article-soutien"'));
+});
