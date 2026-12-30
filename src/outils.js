@@ -13,7 +13,7 @@ function esc(texte = "") {
     .replace(/"/g, "&quot;");
 }
 
-// Titres : ==texte== devient un passage surligné en jaune.
+// Titres : ==texte== devient un passage mis en valeur.
 function surligne(texte = "") {
   return esc(texte).replace(/==(.+?)==/g, '<mark class="surligne">$1</mark>');
 }

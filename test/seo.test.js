@@ -97,3 +97,26 @@ test("le soutien apparaît une fois en fin de chaque article et le menu reste ac
   }
   assert.ok(!read("index.html").includes('class="article-soutien"'));
 });
+
+test("la manchette et les liens du menu sont accessibles sur toutes les pages", () => {
+  for (const link of read("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)) {
+    const page = read(decodeURIComponent(new URL(unescape(link[1])).pathname.slice(1)) + "index.html");
+    assert.ok(page.includes('src="/images/marque.svg"'));
+    const menu = page.match(/<details class="nav__menu">([\s\S]*?)<\/details>/)[1];
+    for (const href of ["/magazine/", "/actu/", "/#newsletter", "/partenariats/"]) {
+      assert.ok(menu.includes('href="' + href + '"'));
+    }
+  }
+});
+
+test("le visuel des cartes et de la une reste indépendant de l’image de partage", () => {
+  const une = articles.sort((a,b) => new Date(b.date) - new Date(a.date)).find(a => a.une) || articles[0];
+  const home = read("index.html");
+  if (une.image_apercu || une.image) {
+    const image = unescape(home.match(/class="accueil-lead-photo" src="([^"]+)"/)[1]);
+    assert.equal(image, une.image_apercu || une.image);
+  }
+  for (const a of articles.filter(a => a.image_apercu && a.image_apercu.startsWith("/"))) {
+    assert.ok(fs.existsSync(path.join(root, "dist", decodeURIComponent(a.image_apercu))));
+  }
+});

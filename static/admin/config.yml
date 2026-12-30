@@ -22,7 +22,7 @@ collections:
           - label: "Ordre des blocs"
             name: ordre
             widget: list
-            hint: "Faites glisser pour changer l'ordre, supprimez un bloc pour le masquer. L’article à la une et l’encart de soutien restent toujours en haut."
+            hint: "Faites glisser pour changer l'ordre, supprimez un bloc pour le masquer. L’article à la une reste en haut. Le soutien figure aussi dans le menu et en bas de page."
             field:
               label: Bloc
               name: bloc
@@ -190,7 +190,7 @@ collections:
       - label: Titre
         name: title
         widget: string
-        hint: "Pour surligner un passage en jaune, entourez-le de ==, par exemple : Opéra de Limoges : ==des salariés à bout=="
+        hint: "Pour mettre un passage en italique, entourez-le de ==, par exemple : Opéra de Limoges : ==des salariés à bout=="
       - label: Rubrique
         name: type
         widget: select
@@ -222,6 +222,11 @@ collections:
         name: credit
         widget: string
         required: false
+      - label: "Visuel de une et des cartes (facultatif)"
+        name: image_apercu
+        widget: image
+        required: false
+        hint: "Cadrage horizontal sans texte, idéalement 1600 × 1096. Sinon, le site reprend l’image principale. L’article et ses partages conservent leur image principale."
       - label: "Articles liés (facultatif)"
         name: articles_lies
         widget: list

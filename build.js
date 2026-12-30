@@ -18,7 +18,7 @@ const accueil = lireJSON(path.join(CONTENU, "accueil.json"), {});
 const partenariats = lireJSON(path.join(CONTENU, "partenariats.json"), {});
 // Un nouvel article ne doit pas invalider le cache CSS/JS si ces fichiers n’ont pas changé.
 const assets = createHash("sha256");
-for (const fichier of ["static/css/style.css", "static/css/accueil-magazine.css", "static/js/site.js"]) {
+for (const fichier of ["static/css/style.css", "static/css/accueil-magazine.css", "static/css/interieurs.css", "static/js/site.js"]) {
   assets.update(fs.readFileSync(path.join(RACINE, fichier)));
 }
 const ctx = { reglages, accueil, partenariats, url, version: assets.digest("hex").slice(0, 12) };

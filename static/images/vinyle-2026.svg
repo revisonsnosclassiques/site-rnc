@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 548">
+<defs>
+<filter id="crayon" x="-10%" y="-15%" width="120%" height="130%">
+<feTurbulence type="fractalNoise" baseFrequency=".095" numOctaves="4" seed="41" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<linearGradient id="lumiere" x1="0" x2="1" y1="0" y2="1">
+ <stop stop-color="#0d0d0c"/><stop offset=".23" stop-color="#171716"/>
+ <stop offset=".32" stop-color="#393938"/><stop offset=".5" stop-color="#0c0c0b"/>
+ <stop offset=".75" stop-color="#282827"/><stop offset="1" stop-color="#090908"/>
+</linearGradient>
+</defs>
+<path fill="#ffed00" d="M0 0H800V548H0z"/>
+<g transform="translate(435 292) rotate(-17)">
+ <circle r="368" fill="url(#lumiere)" stroke="#151511" stroke-width="8"/>
+ <g fill="none" stroke="#969690" opacity=".49" stroke-width=".92"><circle r="165"/><circle r="170"/><circle r="175"/><circle r="180"/><circle r="185"/><circle r="190"/><circle r="195"/><circle r="200"/><circle r="205"/><circle r="210"/><circle r="225"/><circle r="230"/><circle r="235"/><circle r="240"/><circle r="245"/><circle r="250"/><circle r="255"/><circle r="260"/><circle r="275"/><circle r="280"/><circle r="285"/><circle r="290"/><circle r="295"/><circle r="300"/><circle r="305"/><circle r="315"/><circle r="320"/><circle r="325"/><circle r="330"/><circle r="335"/><circle r="340"/><circle r="345"/><circle r="350"/><circle r="355"/></g>
+</g>
+<path filter="url(#crayon)" fill="#e52b17" d="M108 482C-63 485 30 339 285 182 451 80 757-42 776 56C815 232 245 505 76 474 20 464 13 423 96 347 36 420 43 454 110 454 316 452 770 186 753 68 742-9 431 113 235 242 37 376 0 466 108 482Z"/>
+<g transform="translate(435 292) rotate(-17)">
+ <circle r="153" fill="#e52b17"/>
+ <circle r="145" stroke="#151511" stroke-width="1.3" fill="none"/>
+ <g transform="translate(-85 -114) scale(.137)" fill="#151511"><path d="M0 620a620 620 0 0 1 1240 0h-210a410 410 0 0 0-820 0Z"/><circle fill="#ffed00" cx="620" cy="483" r="220"/></g>
+ <circle r="8" fill="#ffed00"/>
+ <path stroke="#151511" stroke-width="2" d="M-94 36h188m-159 44H65"/>
+ <text y="67" font-family="Arial, sans-serif" font-weight="bold" letter-spacing="3" font-size="24" fill="#151511" text-anchor="middle">RNC  2026</text>
+ <text y="108" font-family="serif" font-style="italic" font-size="21" fill="#151511" text-anchor="middle">33 ⅓</text>
+</g>
+</svg>

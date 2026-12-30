@@ -44,53 +44,48 @@ function icone(nom) {
     lecture: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20"></polygon></svg>',
     coche: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12 10 18 20 6"></polyline></svg>',
     fermer: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>',
-    chevron: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>',
-    chevron: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>',
+    menu: '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 6H23M1 12H23M1 18H23"/></svg>',
+    lettre: '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5H22V19H2ZM2 6L12 13 22 6"/></svg>',
+    casque: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 14V12A10 10 0 0 1 22 12V14M2 13H7V21H4Q2 21 2 19ZM22 13H17V21H20Q22 21 22 19Z"/></svg>',
     micro: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><line x1="12" y1="17" x2="12" y2="22"></line></svg>',
   };
   return icones[nom] || "";
 }
 
-function navigation(ctx, courant) {
-  const r = ctx.reglages;
-  const lien = (href, libelle, id, externe) =>
-    `<a href="${esc(href)}"${id === courant ? ' aria-current="page"' : ""}${externe ? ' target="_blank" rel="noopener"' : ""}>${libelle}</a>`;
-  const magazineActif = MAGAZINE.includes(courant) || courant === "magazine";
-  const items = [
-    `<li><button type="button" class="nav__bouton${magazineActif ? " est-actif" : ""}" aria-expanded="false" aria-controls="menu-magazine">Magazine ${icone("chevron")}</button></li>`,
-    `<li>${lien(r.podcast.lien || "/#podcast", "Podcast", "podcast", !!r.podcast.lien)}</li>`,
-  ];
-  items.push(`<li>${lien("/#livre", "Le livre", "livre")}</li>`);
-  if (r.opus.lien) items.push(`<li>${lien(r.opus.lien, "Opus", "opus", true)}</li>`);
-  items.push(`<li class="nav__droite">${lien("/partenariats/", "Partenariats", "partenariats")}</li>`);
-  const sousMenu = MAGAZINE.map((id) => Object.values(RUBRIQUES).find((x) => x.id === id))
-    .map((x) => `<li>${lien(x.chemin, x.titre, x.id)}</li>`)
-    .join("");
-  return `<nav class="nav" aria-label="Rubriques">
-  <div class="conteneur nav__cadre">
-    <ul class="nav__liste">${items.join("")}</ul>
-    <div class="nav__soutien"><a class="btn btn--jaune" href="${LIEN_SOUTIEN}" target="_blank" rel="noopener">Soutenir RNC</a></div>
-    <div class="nav__panneau" id="menu-magazine" hidden>
-      <ul>${sousMenu}<li class="nav__tout">${lien("/magazine/", "Tout le magazine", "magazine")}</li></ul>
-    </div>
-  </div>
-</nav>`;
+// Logo vectorisé en Poppins Bold (700), approche de -0,06 em comme sur le site historique.
+function marque() {
+  return `<a class="marque" href="/"><img src="/images/marque.svg" width="12232" height="1120" alt="Révisons Nos Classiques"></a>`;
 }
 
 function entete(ctx, courant) {
   const r = ctx.reglages;
-  const annonce = r.annonce ? `<p class="annonce">${esc(r.annonce)}</p>` : "";
-  return `${annonce}
-<header class="entete">
-  <div class="conteneur entete__ligne">
-    <a class="marque" href="/">
-      <img src="/images/logo-rnc.png" alt="" width="56" height="56">
-      <span>révisons nos classiques</span>
-    </a>
-    <a class="btn btn--noir entete__cta" href="/#newsletter">Recevoir la newsletter</a>
+  const lien = (href, libelle, id, externe) =>
+    `<a href="${esc(href)}"${id === courant ? ' aria-current="page"' : ""}${externe ? ' target="_blank" rel="noopener"' : ""}>${libelle}</a>`;
+  const rubriques = MAGAZINE.map(id => Object.values(RUBRIQUES).find(x => x.id === id))
+    .map(x => lien(x.chemin, { actu: "Actualités", critiques: "Critiques" }[x.id] || x.titre, x.id)).join("");
+  const editions = lien(r.podcast.lien || "/#podcast", icone("casque") + "Le podcast", "podcast", !!r.podcast.lien)
+    + lien("/#livre", "Le livre", "livre");
+  return `<header class="entete conteneur">
+  <div class="entete__ligne">
+    <details class="nav__menu">
+      <summary>${icone("menu")}Menu</summary>
+      <nav class="nav__panneau" aria-label="Menu complet">
+        ${lien("/", "À la une", "une")}
+        ${rubriques}
+        ${lien("/magazine/", "Tout le magazine", "magazine")}
+        ${editions}
+        ${r.opus.lien ? lien(r.opus.lien, "Opus", "opus", true) : ""}
+        ${lien("/#newsletter", "La lettre", "newsletter")}
+        ${lien("/partenariats/", "Partenariats", "partenariats")}
+      </nav>
+    </details>
+    ${r.annonce ? `<p class="annonce">${esc(r.annonce)}</p>` : ""}
+    <a class="entete__lettre" href="/#newsletter">${icone("lettre")}La lettre</a>
+    <div class="nav__soutien"><a class="btn btn--jaune" href="${LIEN_SOUTIEN}" target="_blank" rel="noopener">Soutenir RNC</a></div>
   </div>
-</header>
-${navigation(ctx, courant)}`;
+  ${marque()}
+  <nav class="nav__liste" aria-label="Rubriques">${rubriques}<span aria-hidden="true"></span>${editions}</nav>
+</header>`;
 }
 
 function pied(ctx) {
@@ -107,7 +102,7 @@ function pied(ctx) {
   return `<footer class="pied">
   <div class="conteneur pied__grille">
     <div class="pied__marque">
-      <a class="pied__nom" href="/">révisons nos classiques</a>
+      ${marque()}
       <p>${esc(r.site.slogan)}</p>
     </div>
     <div class="pied__colonnes">
@@ -145,7 +140,7 @@ function visuel(a, classe = "", prioritaire = false) {
 function carteArticle(a) {
   return `<article class="carte">
   <a class="carte__lien" href="${urlArticle(a)}">
-    ${visuel(a, "carte__image")}
+    ${visuel({ ...a, image: a.image_apercu || a.image }, "carte__image")}
     <span class="tag">${esc(a.type)}</span>
     <h3 class="carte__titre">${surligne(a.title)}</h3>
   </a>
@@ -209,12 +204,12 @@ ${imageAlt ? `<meta property="og:image:alt" content="${esc(imageAlt)}">` : ""}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${esc(img)}">
 ${imageAlt ? `<meta name="twitter:image:alt" content="${esc(imageAlt)}">` : ""}
-<link rel="icon" type="image/png" href="/images/favicon.png">
-<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Oswald:wght@600;700&family=Poppins:wght@700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/images/favicon.png?v=${ctx.version}">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=${ctx.version}">
+<link rel="preload" href="/polices/DMSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/polices/Newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/style.css?v=${ctx.version}">
+<link rel="stylesheet" href="/css/${classe === "accueil-magazine" ? "accueil-magazine" : "interieurs"}.css?v=${ctx.version}">
 ${identite ? '<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>' : ""}
 ${jsonld ? `<script type="application/ld+json">${jsonld}</script>` : ""}
 </head>
