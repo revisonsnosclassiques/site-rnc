@@ -16,6 +16,7 @@ const MAGAZINE = ["actu", "anecdotes", "portraits", "critiques", "billets"];
 
 const urlArticle = (a) => `/articles/${a.slug}/`;
 const rubrique = (a) => RUBRIQUES[a.type] || RUBRIQUES.Anecdote;
+const LIEN_SOUTIEN = "https://fr.tipeee.com/revisonsnosclassiques";
 
 // Les images éditoriales peuvent être hébergées sur le site ou sur un domaine tiers.
 function imageAbsolue(ctx, image) {
@@ -68,6 +69,7 @@ function navigation(ctx, courant) {
   return `<nav class="nav" aria-label="Rubriques">
   <div class="conteneur nav__cadre">
     <ul class="nav__liste">${items.join("")}</ul>
+    <div class="nav__soutien"><a class="btn btn--jaune" href="${LIEN_SOUTIEN}" target="_blank" rel="noopener">Soutenir RNC</a></div>
     <div class="nav__panneau" id="menu-magazine" hidden>
       <ul>${sousMenu}<li class="nav__tout">${lien("/magazine/", "Tout le magazine", "magazine")}</li></ul>
     </div>
@@ -473,6 +475,16 @@ function popup(ctx) {
 </div>`;
 }
 
+function encartSoutienArticle() {
+  return `<aside class="article-soutien" aria-labelledby="titre-soutien-article">
+  <h2 class="article-soutien__titre" id="titre-soutien-article">L’indépendance a un prix.</h2>
+  <p>Révisons Nos Classiques est un média indépendant et engagé, accessible à tous. Pas de paywall. Des histoires, des enquêtes et une actualité musicale qui ne se résume pas aux communiqués de presse.</p>
+  <p>Si tu partages cette vision de la musique classique, tu peux contribuer à faire vivre ce média.</p>
+  <a class="btn btn--noir" href="${LIEN_SOUTIEN}" target="_blank" rel="noopener">Soutenir Révisons Nos Classiques</a>
+  <p class="article-soutien__note">À partir de 1 € par mois.</p>
+</aside>`;
+}
+
 function pageArticle(ctx, a, { articles }) {
   const r = rubrique(a);
   const corps = markdown(a.body || "").split("\n");
@@ -517,6 +529,7 @@ function pageArticle(ctx, a, { articles }) {
       ${encadre}
       ${suite ? `<div class="prose">${suite}</div>` : ""}
       ${blocEcouter(a.ecouter)}
+      ${encartSoutienArticle()}
       ${rappelLivre}
       <div class="article__partage-fin"><p>Partagez cette histoire</p>${partage(ctx, a)}</div>
     </div>
