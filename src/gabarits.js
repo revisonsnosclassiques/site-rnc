@@ -478,8 +478,8 @@ function popup(ctx) {
 function encartSoutienArticle() {
   return `<aside class="article-soutien" aria-labelledby="titre-soutien-article">
   <h2 class="article-soutien__titre" id="titre-soutien-article">L’indépendance a un prix.</h2>
-  <p>Révisons Nos Classiques est un média indépendant et engagé, accessible à tous. Pas de paywall. Des histoires, des enquêtes et une actualité musicale qui ne se résume pas aux communiqués de presse.</p>
-  <p>Si tu partages cette vision de la musique classique, tu peux contribuer à faire vivre ce média.</p>
+  <p>Révisons Nos Classiques est un média indépendant et engagé, accessible à tous. Des histoires, des enquêtes et une actualité musicale qui ne se résume pas aux communiqués de presse.</p>
+  <p>Si vous partagez cette vision de la musique classique, vous pouvez contribuer à faire vivre ce média.</p>
   <a class="btn btn--noir" href="${LIEN_SOUTIEN}" target="_blank" rel="noopener">Soutenir Révisons Nos Classiques</a>
   <p class="article-soutien__note">À partir de 1 € par mois.</p>
 </aside>`;
