@@ -242,7 +242,7 @@ ${
 const ACCUEIL_DEFAUT = {
   ordre: ["newsletter", "a_lire", "livre", "videos", "opus", "partenaires", "final"],
   newsletter: {
-    titre: "L'actu du classique, sans le vernis, dans votre boîte mail.",
+    titre: "Toute l’actualité de la musique classique dans votre boîte mail.",
     atouts: [
       "Les coulisses des maisons d'opéra et des orchestres, décryptées.",
       "Des anecdotes à ressortir au prochain dîner.",
@@ -470,7 +470,7 @@ function popup(ctx) {
   </div>
 </div>
 <div class="barre-collante" id="barre-collante" hidden>
-  <p>L'actu du classique, sans le vernis, par email.</p>
+  <p>Toute l’actualité de la musique classique, par email.</p>
   <a class="btn btn--jaune" href="#encadre-newsletter">Je m'inscris</a>
 </div>`;
 }
@@ -534,7 +534,7 @@ function pageArticle(ctx, a, { articles }) {
       <div class="article__partage-fin"><p>Partagez cette histoire</p>${partage(ctx, a)}</div>
     </div>
     <aside class="article__cote">
-      ${encartSombre(ctx, "email-cote", "L'actu du classique, sans le vernis.", "Recevez nos prochains articles directement dans votre boîte mail.")}
+      ${encartSombre(ctx, "email-cote", "Toute l’actualité de la musique classique.", "Recevez nos prochains articles directement dans votre boîte mail.")}
       ${
         autres.length
           ? `<div><div class="filet-titre"><h2 class="titre-petit">À lire ensuite</h2></div><ol class="plus-lus">${autres
@@ -597,7 +597,7 @@ ${bandeNewsletterCompacte(ctx)}`;
 function bandeNewsletterCompacte(ctx) {
   return `<section class="bande-nl dechire">
   <div class="conteneur bande-nl__grille">
-    <div><h2 class="titre-section">L'actu du classique, sans le vernis, dans votre boîte mail.</h2></div>
+    <div><h2 class="titre-section">Toute l’actualité de la musique classique dans votre boîte mail.</h2></div>
     <div class="carte-form">${formNewsletter(ctx, { id: "email-compact", variante: "clair", bouton: "Recevoir la newsletter", colonne: true })}</div>
   </div>
 </section>`;
